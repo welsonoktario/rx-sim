@@ -1,0 +1,578 @@
+{
+  "dispensers": 2,
+  "parts": [
+    {
+      "id": "frame",
+      "parent": null,
+      "at": [85, 200, 128],
+      "visual": {
+        "box": [397, 551, 416],
+        "color": "#8a96a3"
+      },
+      "source": "renders RX Top-View.416.png and RX Side View.418.png, measured at 0.431 mm/px, feet to pump tops; spec sheet reads 551 wide, 610 deep, 491 high, mechanical team to confirm; replace from CAD"
+    },
+    {
+      "id": "base.back",
+      "parent": "frame",
+      "at": [104, 0, -156],
+      "visual": {
+        "box": [190, 551, 81],
+        "color": "#d7dce1"
+      },
+      "source": "renders RX Top-View.416.png and RX Side View.418.png, measured; replace from CAD"
+    },
+    {
+      "id": "base.front-lip",
+      "parent": "frame",
+      "at": [-185, 0, -156],
+      "visual": {
+        "box": [29, 551, 81],
+        "color": "#d7dce1"
+      },
+      "source": "renders RX Top-View.416.png and RX Side View.418.png, measured; replace from CAD"
+    },
+    {
+      "id": "base.left-end",
+      "parent": "frame",
+      "at": [-80, -265, -156],
+      "visual": {
+        "box": [179, 20, 81],
+        "color": "#d7dce1"
+      },
+      "source": "renders RX Top-View.416.png and RX Side View.418.png, measured; replace from CAD"
+    },
+    {
+      "id": "base.right-end",
+      "parent": "frame",
+      "at": [-80, 244, -156],
+      "visual": {
+        "box": [179, 64, 81],
+        "color": "#d7dce1"
+      },
+      "source": "renders RX Top-View.416.png and RX Side View.418.png, measured; replace from CAD"
+    },
+    {
+      "id": "base.channel-floor",
+      "parent": "frame",
+      "at": [-80, -22, -168],
+      "visual": {
+        "box": [179, 467, 57],
+        "color": "#c9cfd5"
+      },
+      "source": "renders RX Top-View.416.png and RX Side View.418.png, measured; replace from CAD"
+    },
+    {
+      "id": "tower.back",
+      "parent": "frame",
+      "at": [140, 116, 35],
+      "visual": {
+        "box": [118, 320, 299],
+        "color": "#e1e5e9"
+      },
+      "source": "renders RX Top-View.416.png and RX Side View.418.png, measured; replace from CAD"
+    },
+    {
+      "id": "tower.front",
+      "parent": "frame",
+      "at": [48, 116, 5],
+      "visual": {
+        "box": [67, 320, 240],
+        "color": "#e1e5e9"
+      },
+      "source": "renders RX Top-View.416.png and RX Side View.418.png, measured; replace from CAD"
+    },
+    {
+      "id": "dispenser-module.slant",
+      "parent": "frame",
+      "at": [61, 116, 139],
+      "tilt": [0, -41, 0],
+      "visual": {
+        "box": [89, 320, 40],
+        "color": "#bfc5cb"
+      },
+      "source": "renders RX Top-View.416.png and RX Side View.418.png, measured; replace from CAD"
+    },
+    {
+      "id": "dispenser-module.pump-1",
+      "parent": "frame",
+      "at": [125, 17, 197],
+      "visual": {
+        "box": [70, 75, 26],
+        "color": "#eef0f2"
+      },
+      "source": "renders RX Top-View.416.png and RX Side View.418.png, measured; replace from CAD"
+    },
+    {
+      "id": "dispenser-module.pump-2",
+      "parent": "frame",
+      "at": [125, 120, 197],
+      "visual": {
+        "box": [70, 75, 26],
+        "color": "#eef0f2"
+      },
+      "source": "renders RX Top-View.416.png and RX Side View.418.png, measured; replace from CAD"
+    },
+    {
+      "id": "dispenser-module.pump-3",
+      "parent": "frame",
+      "at": [125, 223, 197],
+      "visual": {
+        "box": [70, 75, 26],
+        "color": "#eef0f2"
+      },
+      "source": "renders RX Top-View.416.png and RX Side View.418.png, measured; replace from CAD"
+    },
+    {
+      "id": "dispenser-module.pump-4",
+      "parent": "dispenser-module.slant",
+      "at": [-7, -99, 33],
+      "visual": {
+        "box": [60, 75, 26],
+        "color": "#eef0f2"
+      },
+      "source": "renders RX Top-View.416.png and RX Side View.418.png, measured; replace from CAD"
+    },
+    {
+      "id": "dispenser-module.pump-5",
+      "parent": "dispenser-module.slant",
+      "at": [-7, 4, 33],
+      "visual": {
+        "box": [60, 75, 26],
+        "color": "#eef0f2"
+      },
+      "source": "renders RX Top-View.416.png and RX Side View.418.png, measured; replace from CAD"
+    },
+    {
+      "id": "dispenser-module.pump-6",
+      "parent": "dispenser-module.slant",
+      "at": [-7, 107, 33],
+      "visual": {
+        "box": [60, 75, 26],
+        "color": "#eef0f2"
+      },
+      "source": "renders RX Top-View.416.png and RX Side View.418.png, measured; replace from CAD"
+    },
+    {
+      "id": "trough-station.holder",
+      "parent": "frame",
+      "at": [131, -195, -107],
+      "visual": {
+        "box": [62, 119, 16],
+        "color": "#c4cacf"
+      },
+      "source": "renders RX Top-View.416.png and RX Side View.418.png, measured; replace from CAD"
+    },
+    {
+      "id": "trough-station.trough",
+      "parent": "frame",
+      "at": [131, -187, -89],
+      "visual": {
+        "box": [56, 52, 20],
+        "color": "#8fb8c9"
+      },
+      "source": "renders RX Top-View.416.png and RX Side View.418.png, measured; replace from CAD"
+    },
+    {
+      "id": "trough-station.stirrer",
+      "parent": "frame",
+      "at": [131, -186, -79],
+      "visual": {
+        "cylinder": [22, 40],
+        "color": "#c9c9c9"
+      },
+      "source": "renders RX Top-View.416.png and RX Side View.418.png, measured; replace from CAD"
+    },
+    {
+      "id": "trough-station.hand-base",
+      "parent": "frame",
+      "at": [107, -88, -81],
+      "visual": {
+        "box": [75, 78, 68],
+        "color": "#cfd4d9"
+      },
+      "source": "renders RX Top-View.416.png and RX Side View.418.png, measured; replace from CAD"
+    },
+    {
+      "id": "trough-station.hand",
+      "parent": "frame",
+      "at": [107, -88, 22],
+      "visual": {
+        "cylinder": [72, 137],
+        "color": "#e4e7ea"
+      },
+      "source": "renders RX Top-View.416.png and RX Side View.418.png, measured; replace from CAD"
+    },
+    {
+      "id": "trough-station.probe",
+      "parent": "trough-station.hand",
+      "at": [60, -11, -23],
+      "visual": {
+        "cylinder": [8, 82],
+        "color": "#d05a4e"
+      },
+      "source": "renders RX Top-View.416.png and RX Side View.418.png, measured; replace from CAD"
+    },
+    {
+      "id": "trough-station.probe-cleaning-station",
+      "parent": "frame",
+      "at": [168, -99, -80],
+      "visual": {
+        "cylinder": [20, 69],
+        "color": "#4f9d8f"
+      },
+      "source": "renders RX Top-View.416.png and RX Side View.418.png, measured; replace from CAD"
+    },
+    {
+      "id": "delidder.pillar",
+      "parent": "frame",
+      "at": [45, -152, -53],
+      "visual": {
+        "box": [52, 100, 123],
+        "color": "#d0d5da"
+      },
+      "source": "renders RX Top-View.416.png and RX Side View.418.png, measured; replace from CAD"
+    },
+    {
+      "id": "delidder.arm",
+      "parent": "frame",
+      "at": [-33, -137, -2],
+      "visual": {
+        "box": [104, 12, 13],
+        "color": "#d0d5da"
+      },
+      "source": "renders RX Top-View.416.png and RX Side View.418.png, measured (x, y kept from v0); replace from CAD"
+    },
+    {
+      "id": "liquid-handler.gantry",
+      "parent": "frame",
+      "at": [-17, 28, 52],
+      "visual": {
+        "box": [65, 276, 158],
+        "color": "#c3c9cf"
+      },
+      "source": "renders RX Top-View.416.png and RX Side View.418.png, measured; replace from CAD"
+    },
+    {
+      "id": "liquid-handler.cleaning-station",
+      "parent": "frame",
+      "at": [-129, 27, -135],
+      "visual": {
+        "box": [100, 170, 8],
+        "color": "#4f9d8f"
+      },
+      "source": "renders RX Side View.418.png, measured (channel floor height; x, y kept from v0); replace from CAD"
+    },
+    {
+      "id": "plate-stage.rail",
+      "parent": "frame",
+      "at": [-127.74, 0, -142],
+      "visual": {
+        "box": [110, 340, 8],
+        "color": "#5b6770"
+      },
+      "source": "user sketch; replace from CAD"
+    },
+    {
+      "id": "plate-stage.hand-x",
+      "parent": "frame",
+      "at": [-85, -200, -128],
+      "visual": {},
+      "source": "re-control plate-stage.json; +X direction: check",
+      "axis": {
+        "device": "plate-stage.hand-x",
+        "type": "slide",
+        "direction": [1, 0, 0],
+        "min": -5,
+        "max": 24,
+        "velocity": 31.75,
+        "acceleration": 317.5,
+        "homing": {
+          "velocity": 3.2,
+          "acceleration": 32
+        }
+      }
+    },
+    {
+      "id": "plate-stage.hand-y",
+      "parent": "plate-stage.hand-x",
+      "at": [0, 0, 0],
+      "visual": {},
+      "source": "re-control plate-stage.json",
+      "axis": {
+        "device": "plate-stage.hand-y",
+        "type": "slide",
+        "direction": [0, 1, 0],
+        "min": -1,
+        "max": 270,
+        "velocity": 220,
+        "acceleration": 2200,
+        "jerk": 4400,
+        "homing": {
+          "velocity": 17.6,
+          "acceleration": 176
+        }
+      }
+    },
+    {
+      "id": "plate-stage.plate-carrier",
+      "parent": "plate-stage.hand-y",
+      "at": [-42.74, 63.88, 0],
+      "visual": {
+        "box": [85.48, 127.76, 8],
+        "color": "#d9b44a"
+      },
+      "source": "standard plate footprint; plate corner at the hand origin, rows toward -X (v0 nozzle notes); replace from CAD"
+    },
+    {
+      "id": "plate-stage.tilt-plate",
+      "parent": "plate-stage.hand-y",
+      "at": [-42.74, 63.88, -6],
+      "visual": {
+        "box": [95, 135, 4],
+        "color": "#b5833a"
+      },
+      "source": "user sketch; replace from CAD"
+    },
+    {
+      "id": "delidder.head-z",
+      "parent": "frame",
+      "at": [-86.46, -200.96, -68],
+      "visual": {},
+      "source": "v0, derived; replace from CAD",
+      "axis": {
+        "device": "delidder.head-z",
+        "type": "slide",
+        "direction": [0, 0, -1],
+        "min": -3,
+        "max": 61.5,
+        "velocity": 100,
+        "acceleration": 250,
+        "homing": {
+          "velocity": 8,
+          "acceleration": 20
+        }
+      }
+    },
+    {
+      "id": "delidder.head",
+      "parent": "delidder.head-z",
+      "at": [-42.74, 63.88, 71],
+      "visual": {
+        "box": [88, 58, 87],
+        "color": "#7e93a8"
+      },
+      "source": "renders RX Top-View.416.png and RX Side View.418.png, measured (x, y kept from v0); replace from CAD"
+    },
+    {
+      "id": "delidder.claw",
+      "parent": "delidder.head-z",
+      "at": [-42.74, 63.88, 5],
+      "visual": {
+        "box": [60, 95, 10],
+        "color": "#d05a4e"
+      },
+      "source": "user sketch; replace from CAD"
+    },
+    {
+      "id": "liquid-handler.main-head-z",
+      "parent": "frame",
+      "at": [-97.46, -49.75, -14.3],
+      "visual": {},
+      "source": "v0, derived; replace from CAD",
+      "axis": {
+        "device": "liquid-handler.main-head-z",
+        "type": "slide",
+        "direction": [0, 0, -1],
+        "min": 0,
+        "max": 113,
+        "velocity": 100,
+        "acceleration": 200,
+        "homing": {
+          "velocity": 2,
+          "acceleration": 12.5
+        }
+      }
+    },
+    {
+      "id": "liquid-handler.head",
+      "parent": "liquid-handler.main-head-z",
+      "at": [-31.5, 76.5, 62],
+      "visual": {
+        "box": [158, 276, 131],
+        "color": "#7e93a8"
+      },
+      "source": "renders RX Top-View.416.png and RX Right-Side View.417.png, measured (x, y kept from v0); replace from CAD"
+    },
+    {
+      "id": "liquid-handler.aspirator-block",
+      "parent": "liquid-handler.main-head-z",
+      "at": [-31.5, 108, -10.6],
+      "visual": {
+        "box": [70, 97, 21.2],
+        "color": "#3b7dd8"
+      },
+      "source": "chips from re-control nozzle.ref.json, Y mirrored as in v0; sizes from user sketch; replace from CAD"
+    },
+    {
+      "id": "liquid-handler.aspirator-head-z",
+      "parent": "liquid-handler.main-head-z",
+      "at": [-31.5, 54, -10.6],
+      "visual": {
+        "box": [70, 7, 21.2],
+        "color": "#5b9bf0"
+      },
+      "source": "chips from re-control nozzle.ref.json, Y mirrored as in v0; sizes from user sketch; replace from CAD",
+      "axis": {
+        "device": "liquid-handler.aspirator-head-z",
+        "type": "slide",
+        "direction": [0, 0, -1],
+        "min": -1.58,
+        "max": 64,
+        "velocity": 30,
+        "acceleration": 250,
+        "homing": {
+          "velocity": 2,
+          "acceleration": 12.5
+        }
+      }
+    },
+    {
+      "id": "liquid-handler.dispenser-head-z1",
+      "parent": "liquid-handler.main-head-z",
+      "at": [-31.5, 45, -4.13],
+      "visual": {
+        "box": [70, 7, 8.27],
+        "color": "#e0a030"
+      },
+      "source": "chips from re-control nozzle.ref.json, Y mirrored as in v0; sizes from user sketch; replace from CAD",
+      "axis": {
+        "device": "liquid-handler.dispenser-head-z1",
+        "type": "slide",
+        "direction": [0, 0, -1],
+        "min": -1.58,
+        "max": 64,
+        "velocity": 50,
+        "acceleration": 250,
+        "homing": {
+          "velocity": 2,
+          "acceleration": 12.5
+        }
+      }
+    },
+    {
+      "id": "liquid-handler.dispenser-head-z2",
+      "parent": "liquid-handler.main-head-z",
+      "at": [-31.5, 36, -4.13],
+      "visual": {
+        "box": [70, 7, 8.27],
+        "color": "#e0a030"
+      },
+      "source": "chips from re-control nozzle.ref.json, Y mirrored as in v0; sizes from user sketch; replace from CAD",
+      "axis": {
+        "device": "liquid-handler.dispenser-head-z2",
+        "type": "slide",
+        "direction": [0, 0, -1],
+        "min": -1.58,
+        "max": 64,
+        "velocity": 50,
+        "acceleration": 250,
+        "homing": {
+          "velocity": 2,
+          "acceleration": 12.5
+        }
+      }
+    },
+    {
+      "id": "liquid-handler.dispenser-head-z3",
+      "parent": "liquid-handler.main-head-z",
+      "at": [-31.5, 27, -4.13],
+      "visual": {
+        "box": [70, 7, 8.27],
+        "color": "#e0a030"
+      },
+      "source": "chips from re-control nozzle.ref.json, Y mirrored as in v0; sizes from user sketch; replace from CAD",
+      "axis": {
+        "device": "liquid-handler.dispenser-head-z3",
+        "type": "slide",
+        "direction": [0, 0, -1],
+        "min": -1.58,
+        "max": 64,
+        "velocity": 50,
+        "acceleration": 250,
+        "homing": {
+          "velocity": 2,
+          "acceleration": 12.5
+        }
+      }
+    },
+    {
+      "id": "liquid-handler.dispenser-head-z4",
+      "parent": "liquid-handler.main-head-z",
+      "at": [-31.5, 18, -4.13],
+      "visual": {
+        "box": [70, 7, 8.27],
+        "color": "#e0a030"
+      },
+      "source": "chips from re-control nozzle.ref.json, Y mirrored as in v0; sizes from user sketch; replace from CAD",
+      "axis": {
+        "device": "liquid-handler.dispenser-head-z4",
+        "type": "slide",
+        "direction": [0, 0, -1],
+        "min": -1.58,
+        "max": 64,
+        "velocity": 50,
+        "acceleration": 250,
+        "homing": {
+          "velocity": 2,
+          "acceleration": 12.5
+        }
+      }
+    },
+    {
+      "id": "liquid-handler.dispenser-head-z5",
+      "parent": "liquid-handler.main-head-z",
+      "at": [-31.5, 9, -4.13],
+      "visual": {
+        "box": [70, 7, 8.27],
+        "color": "#e0a030"
+      },
+      "source": "chips from re-control nozzle.ref.json, Y mirrored as in v0; sizes from user sketch; replace from CAD",
+      "axis": {
+        "device": "liquid-handler.dispenser-head-z5",
+        "type": "slide",
+        "direction": [0, 0, -1],
+        "min": -1.58,
+        "max": 64,
+        "velocity": 50,
+        "acceleration": 250,
+        "homing": {
+          "velocity": 2,
+          "acceleration": 12.5
+        }
+      }
+    },
+    {
+      "id": "liquid-handler.dispenser-head-z6",
+      "parent": "liquid-handler.main-head-z",
+      "at": [-31.5, 0, -4.13],
+      "visual": {
+        "box": [70, 7, 8.27],
+        "color": "#e0a030"
+      },
+      "source": "chips from re-control nozzle.ref.json, Y mirrored as in v0; sizes from user sketch; replace from CAD",
+      "axis": {
+        "device": "liquid-handler.dispenser-head-z6",
+        "type": "slide",
+        "direction": [0, 0, -1],
+        "min": -1.58,
+        "max": 64,
+        "velocity": 50,
+        "acceleration": 250,
+        "homing": {
+          "velocity": 2,
+          "acceleration": 12.5
+        }
+      }
+    }
+  ]
+}

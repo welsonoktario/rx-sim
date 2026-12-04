@@ -1,0 +1,16 @@
+syntax = "proto3";
+package rxsim;
+option csharp_namespace = "RE.Host.Grpc";
+
+service RxSim {
+  rpc Home(MotorRef) returns (MoveReply);      // answers when homing is done
+  rpc Move(MoveRequest) returns (MoveReply);   // answers when the move is done
+  rpc Stop(MotorRef) returns (Empty);
+  rpc GetStatus(MotorRef) returns (MotorStatus);
+}
+message MotorRef    { string device = 1; }
+message MoveRequest { string device = 1; double position = 2; double velocity = 3;
+                      double acceleration = 4; double jerk = 5; bool use_limit = 6; }
+message MoveReply   { bool ok = 1; string error = 2; }
+message MotorStatus { double position = 1; bool moving = 2; bool homing = 3; bool homed = 4; }
+message Empty {}
