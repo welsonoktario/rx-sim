@@ -1,0 +1,34 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["react", "typescript", "oxc"],
+  "rules": {
+    "react/rules-of-hooks": "error",
+    "react/only-export-components": ["warn", { "allowConstantExport": true }]
+  },
+  "overrides": [
+    {
+      "files": ["src/scene/**"],
+      "rules": {
+        "no-restricted-imports": ["error", { "patterns": [
+          { "group": ["@/app/**", "@/panel/**", "@/ui/**", "../**"], "message": "scene may only import from machine and live." }
+        ] }]
+      }
+    },
+    {
+      "files": ["src/panel/**"],
+      "rules": {
+        "no-restricted-imports": ["error", { "patterns": [
+          { "group": ["@/app/**", "@/scene/**", "../**"], "message": "panel may only import from machine, live and ui." }
+        ] }]
+      }
+    },
+    {
+      "files": ["src/live/**", "src/machine/**", "src/ui/**"],
+      "rules": {
+        "no-restricted-imports": ["error", { "patterns": [
+          { "group": ["@/**", "../**"], "message": "live, machine and ui import nothing else from src." }
+        ] }]
+      }
+    }
+  ]
+}

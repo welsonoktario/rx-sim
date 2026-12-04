@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, monospace;
+
+  --color-ground: light-dark(#eeeeeb, #1c1d1f);
+  --color-surface: light-dark(#e1e1dd, #28292b);
+  --color-ink: light-dark(#1c1d1f, #eeeeeb);
+  --color-muted: light-dark(#5c5e62, #969796);
+  --color-line: color-mix(in oklab, light-dark(#1c1d1f, #eeeeeb) 13%, transparent);
+  --color-action: #c2501b;
+  --color-action-ink: #ffffff;
+  --color-ready: light-dark(#2f8a3e, #4cc061);
+  --color-danger: light-dark(#b42318, #f97066);
+
+  --animate-sweep: sweep 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+
+  @keyframes sweep {
+    from {
+      translate: -100%;
+    }
+    to {
+      translate: 300%;
+    }
+  }
+}
+
+:root {
+  color-scheme: light dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--color-ground);
+  color: var(--color-ink);
+}
