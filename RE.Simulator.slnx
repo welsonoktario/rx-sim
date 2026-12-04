@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/RE.Engine/RE.Engine.csproj" />
+    <Project Path="src/RE.Host/RE.Host.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/RE.Tests/RE.Tests.csproj" />
+  </Folder>
+</Solution>

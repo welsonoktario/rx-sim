@@ -1,0 +1,15 @@
+<Project>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <SatelliteResourceLanguages>en-US</SatelliteResourceLanguages>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <Product>RX</Product>
+    <Description>RX Simulator</Description>
+    <Authors>Formulatrix Indonesia</Authors>
+    <Company>Formulatrix®</Company>
+    <Copyright>Formulatrix®. All Rights Reserved.</Copyright>
+  </PropertyGroup>
+
+</Project>
