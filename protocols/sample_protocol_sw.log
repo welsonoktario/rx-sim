@@ -1,0 +1,540 @@
+2026-12-04 10:45:08.3527 +07 INFO  [.NET TP Worker] TicketingAgent | run BEGIN, ticket={"Unique":"01M8ZJFR0PCSG4ZNH630KQPK2Y", "ProtocolId":"01KB4F7TWHVW26M1830TBZ2GVM", "ProtocolName":"Sample Protocol", "Reusable":false}
+2026-12-04 10:45:08.6970 +07 WARN  [.NET TP Worker] ProtocolAspirateDataManager | Failed to load data for labware=Greiner Microplate 1 Well Rectangular, condition=Flat, The calculated Z-offset might be incorrect
+2026-12-04 10:45:08.8544 +07 WARN  [.NET TP Worker] ProtocolAspirateDataManager | Failed to load data for labware=Greiner Microplate 1 Well Rectangular, condition=Flat, The calculated Z-offset might be incorrect
+2026-12-04 10:45:09.1600 +07 INFO  [.NET TP Worker] ProtocolExecutor | exec BEGIN, name=Sample Protocol, labware=Greiner Microplate 1 Well Rectangular
+2026-12-04 10:45:09.1600 +07 INFO  [.NET TP Worker] ProtocolExecutor | exec-task RUN, task=Protocol Initialization, args="Formulatrix.RE.Core.ProtocolTask.Secondary.ProtocolInitTask"
+2026-12-04 10:45:09.1738 +07 INFO  [.NET TP Worker] SequenceExecutor | exec BEGIN, pid=rbpo
+2026-12-04 10:45:09.1773 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=rbpo, type=LedSetColorSeq, arg={"Color":"Blue", "Fade":true, "Mode":"Sync", "Desc":"indicate the protocol is initializing"}
+2026-12-04 10:45:09.1773 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=rbpo, type=PeristalticSeq, arg={"Target":"Dispenser1", "Args":{"Activate":false, "Direction":"Clockwise"}, "Mode":"Sync", "Desc":"stop the continuous pump for dispenser 1 peristaltic pump"}
+2026-12-04 10:45:09.1773 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=rbpo, type=PeristalticSeq, arg={"Target":"Dispenser2", "Args":{"Activate":false, "Direction":"Clockwise"}, "Mode":"Sync", "Desc":"stop the continuous pump for dispenser 2 peristaltic pump"}
+2026-12-04 10:45:09.1773 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=rbpo, type=PeristalticSeq, arg={"Target":"Dispenser3", "Args":{"Activate":false, "Direction":"Clockwise"}, "Mode":"Sync", "Desc":"stop the continuous pump for dispenser 3 peristaltic pump"}
+2026-12-04 10:45:09.1773 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=rbpo, type=PeristalticSeq, arg={"Target":"Dispenser4", "Args":{"Activate":false, "Direction":"Clockwise"}, "Mode":"Sync", "Desc":"stop the continuous pump for dispenser 4 peristaltic pump"}
+2026-12-04 10:45:09.1773 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=rbpo, type=PeristalticSeq, arg={"Target":"Dispenser5", "Args":{"Activate":false, "Direction":"Clockwise"}, "Mode":"Sync", "Desc":"stop the continuous pump for dispenser 5 peristaltic pump"}
+2026-12-04 10:45:09.1773 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=rbpo, type=PeristalticSeq, arg={"Target":"Dispenser6", "Args":{"Activate":false, "Direction":"Clockwise"}, "Mode":"Sync", "Desc":"stop the continuous pump for dispenser 6 peristaltic pump"}
+2026-12-04 10:45:09.1773 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=rbpo, type=PumpStateSeq, arg={"Target":"Aspirator", "Value":false, "Mode":"Sync", "Desc":"set the aspirator pump state to inactive"}
+2026-12-04 10:45:09.1773 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=rbpo, type=PumpStateSeq, arg={"Target":"CleanWaste", "Value":false, "Mode":"Sync", "Desc":"set the waste pump state to inactive"}
+2026-12-04 10:45:09.1773 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=rbpo, type=PumpStateSeq, arg={"Target":"CleanSource1", "Value":false, "Mode":"Sync", "Desc":"set the clean source 1 pump state to inactive"}
+2026-12-04 10:45:09.1773 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=rbpo, type=PumpStateSeq, arg={"Target":"CleanSource2", "Value":false, "Mode":"Sync", "Desc":"set the clean source 2 pump state to inactive"}
+2026-12-04 10:45:09.1773 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=rbpo, type=StirrerSeq, arg={"Activate":false, "Mode":"Sync", "Desc":"stop the stirrer"}
+2026-12-04 10:45:09.1773 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=rbpo, type=ValveClearSeq, arg={"Valves":["CleanMainWaste","CleanProbeWaste","CleanSourceSwitcher"], "Mode":"Sync", "Desc":"close all non-aspirator valves"}
+2026-12-04 10:45:09.1773 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=rbpo, type=AspValveClearSeq, arg={"Valves":["Valve1","Valve2"], "Mode":"Sync", "Desc":"close all aspirator valves"}
+2026-12-04 10:45:09.1773 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=rbpo, type=CleanValveClearSeq, arg={"Valves":["Asp1Clean","Asp11Clean","Dsp1Clean","Dsp2Clean","Dsp3Clean","Dsp4Clean","Dsp5Clean","Dsp6Clean","PrbClean"], "Mode":"Sync", "Desc":"close all clean station valves"}
+2026-12-04 10:45:09.1773 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=rbpo, type=TriActuatorSeq, arg={"Target":"Aspirator", "State":"Mid", "Mode":"Async", "Id":"taz1", "Desc":"moving the aspirator z motor to the min position"}
+2026-12-04 10:45:09.1773 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=rbpo, type=TriActuatorSeq, arg={"Target":"Dispenser1", "State":"Min", "Mode":"Async", "Id":"taz2", "Desc":"moving the dispenser z 1 motor to the min position"}
+2026-12-04 10:45:09.1773 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=rbpo, type=TriActuatorSeq, arg={"Target":"Dispenser2", "State":"Min", "Mode":"Async", "Id":"taz3", "Desc":"moving the dispenser z 2 motor to the min position"}
+2026-12-04 10:45:09.2040 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=rbpo, type=TriActuatorSeq, arg={"Target":"Dispenser3", "State":"Min", "Mode":"Async", "Id":"taz4", "Desc":"moving the dispenser z 3 motor to the min position"}
+2026-12-04 10:45:09.2040 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=rbpo, type=TriActuatorSeq, arg={"Target":"Dispenser4", "State":"Min", "Mode":"Async", "Id":"taz5", "Desc":"moving the dispenser z 4 motor to the min position"}
+2026-12-04 10:45:09.2040 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=rbpo, type=TriActuatorSeq, arg={"Target":"Dispenser5", "State":"Min", "Mode":"Async", "Id":"taz6", "Desc":"moving the dispenser z 5 motor to the min position"}
+2026-12-04 10:45:09.2040 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=rbpo, type=TriActuatorSeq, arg={"Target":"Dispenser6", "State":"Min", "Mode":"Async", "Id":"taz7", "Desc":"moving the dispenser z 6 motor to the min position"}
+2026-12-04 10:45:09.2040 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=rbpo, type=MotorMoveLimitLowSeq, arg={"Target":"LiquidHandlerZ", "Args":{}, "Mode":"Async", "Id":"lhz8", "Desc":"moving the aspirator z motor to the lower limit position"}
+2026-12-04 10:45:09.2070 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=rbpo, type=MotorMoveLimitLowSeq, arg={"Target":"DelidderZ", "Args":{}, "Mode":"Async", "Id":"dlz9", "Desc":"moving the delidder z motor to the lower limit position"}
+2026-12-04 10:45:09.2070 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=rbpo, type=MotorMoveLimitLowSeq, arg={"Target":"TroughProbeZ", "Args":{}, "Mode":"Async", "Id":"tpz10", "Desc":"moving the trough probe z motor to the lower limit position"}
+2026-12-04 10:45:09.2070 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=rbpo, type=WaitAsynchronousItemsSeq, arg={"Ids":["taz1","taz2","taz3","taz4","taz5","taz6","taz7","lhz8","dlz9","tpz10"], "Mode":"Sync", "Desc":"wait for the motors to be completely moved"}
+2026-12-04 10:45:09.6195 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=rbpo, type=MotorHomeSeq, arg={"Target":"TroughProbeR", "Mode":"Sync", "Desc":"homing trough probe r motor"}
+2026-12-04 10:45:09.8810 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=rbpo, type=MotorMoveAbsFracSeq, arg={"Target":"TroughProbeR", "Args":{"NoLimit":false, "Pos":3.7, "VelFrac":0.2, "AccFrac":0.5}, "Mode":"Sync", "Desc":"moving the trough probe r motor to the cleaning position"}
+2026-12-04 10:45:10.4365 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=rbpo, type=MotorMoveAbsSeq, arg={"Target":"PlateStageTilt", "Args":{"NoLimit":false, "Pos":0.0}, "Mode":"Sync", "Desc":"moving the plate stage tilt motor to the lower limit position"}
+2026-12-04 10:45:10.9493 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=rbpo, type=LedSetColorSeq, arg={"Color":"Lime", "Fade":true, "Mode":"Sync", "Desc":"indicate the protocol is running"}
+2026-12-04 10:45:10.9493 +07 INFO  [.NET TP Worker] SequenceExecutor | exec WAIT, pid=rbpo, message=10 background items to complete..
+2026-12-04 10:45:10.9493 +07 INFO  [.NET TP Worker] SequenceExecutor | exec COMPLETE, pid=rbpo
+2026-12-04 10:45:10.9493 +07 INFO  [.NET TP Worker] ProtocolExecutor | exec-task COMPLETE, task=Protocol Initialization
+2026-12-04 10:45:10.9493 +07 INFO  [.NET TP Worker] ProtocolExecutor | exec-task RUN, task=Breakpoint, args="Formulatrix.RE.Core.ProtocolTask.Secondary.BreakpointTask"
+2026-12-04 10:45:10.9493 +07 INFO  [.NET TP Worker] SubTask | sub-task RUN, desc=Breakpoint
+2026-12-04 10:45:10.9493 +07 INFO  [.NET TP Worker] SequenceExecutor | exec BEGIN, pid=oobw
+2026-12-04 10:45:10.9493 +07 INFO  [.NET TP Worker] SequenceExecutor | exec COMPLETE, pid=oobw
+2026-12-04 10:45:10.9493 +07 INFO  [.NET TP Worker] ProtocolExecutor | exec-task COMPLETE, task=Breakpoint
+2026-12-04 10:45:10.9493 +07 INFO  [.NET TP Worker] ProtocolExecutor | exec-task RUN, task=Asynchronously Conjoined, args={"Tasks":["Formulatrix.RE.Core.ProtocolTask.Secondary.LidPickupTask","Formulatrix.RE.Core.ProtocolTask.Secondary.ProbeInjectTask"]}
+2026-12-04 10:45:10.9493 +07 INFO  [.NET TP Worker] ProtocolExecutor | exec-task RUN-PARALLEL, task=Lid Pickup, args="Formulatrix.RE.Core.ProtocolTask.Secondary.LidPickupTask"
+2026-12-04 10:45:10.9493 +07 INFO  [.NET TP Worker] ProtocolExecutor | exec-task RUN-PARALLEL, task=Probe Inject, args="Formulatrix.RE.Core.ProtocolTask.Secondary.ProbeInjectTask"
+2026-12-04 10:45:10.9493 +07 INFO  [.NET TP Worker] SequenceExecutor | exec BEGIN, pid=gcuf
+2026-12-04 10:45:10.9493 +07 INFO  [.NET TP Worker] SequenceExecutor | exec BEGIN, pid=fpsa
+2026-12-04 10:45:10.9493 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=fpsa, type=MotorMoveAbsSeq, arg={"Target":"PlateStageY", "Args":{"NoLimit":false, "Pos":0.0}, "Mode":"Sync", "Desc":"moving the plate stage y motor to the checking position"}
+2026-12-04 10:45:10.9493 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=gcuf, type=SensingAssertSeq, arg={"Target":"TroughFrontSensing", "Expected":true, "Mode":"Sync", "Desc":"check the trough availability from front sensing"}
+2026-12-04 10:45:10.9637 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=fpsa, type=MotorMoveAbsSeq, arg={"Target":"PlateStageX", "Args":{"NoLimit":false, "Pos":5.0}, "Mode":"Sync", "Desc":"moving the plate stage x motor to the checking position"}
+2026-12-04 10:45:10.9637 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=gcuf, type=SensingAssertSeq, arg={"Target":"TroughRearSensing", "Expected":true, "Mode":"Sync", "Desc":"check the trough availability from rear sensing"}
+2026-12-04 10:45:10.9637 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=gcuf, type=MotorMoveAbsFracSeq, arg={"Target":"TroughProbeR", "Args":{"NoLimit":false, "Pos":53.0, "VelFrac":0.2, "AccFrac":0.5}, "Mode":"Sync", "Desc":"moving the trough probe r motor to the dispense position"}
+2026-12-04 10:45:11.2863 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=fpsa, type=SensingAssertSeq, arg={"Target":"PlateSensing", "Expected":true, "Mode":"Sync", "Desc":"check the plate availability"}
+2026-12-04 10:45:11.2863 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=fpsa, type=MotorMoveAbsSeq, arg={"Target":"PlateStageY", "Args":{"NoLimit":false, "Pos":-0.96}, "Mode":"Sync", "Desc":"moving the plate stage y motor to the lid pickup position"}
+2026-12-04 10:45:11.5164 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=fpsa, type=MotorMoveAbsSeq, arg={"Target":"PlateStageX", "Args":{"NoLimit":false, "Pos":-1.46}, "Mode":"Sync", "Desc":"moving the plate stage x motor to the lid pickup position"}
+2026-12-04 10:45:11.8524 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=fpsa, type=GripperOpenSeq, arg={"Mode":"Sync", "Desc":"open the delidder gripper"}
+2026-12-04 10:45:11.8524 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=fpsa, type=MotorMoveAbsSeq, arg={"Target":"DelidderZ", "Args":{"NoLimit":false, "Pos":52.6}, "Mode":"Sync", "Desc":"moving the delidder z motor to the lid pickup position"}
+2026-12-04 10:45:12.8359 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=fpsa, type=SensingAssertSeq, arg={"Target":"LidSensing", "Expected":true, "Mode":"Sync", "Desc":"check the lid availability"}
+2026-12-04 10:45:12.8359 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=fpsa, type=GripperCloseSeq, arg={"Mode":"Sync", "Desc":"close the delidder gripper"}
+2026-12-04 10:45:12.8359 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=fpsa, type=MotorMoveAbsSeq, arg={"Target":"DelidderZ", "Args":{"NoLimit":false, "Pos":0.0}, "Mode":"Sync", "Desc":"moving the delidder z motor to the lower limit position"}
+2026-12-04 10:45:13.8408 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=fpsa, type=SensingAssertSeq, arg={"Target":"LidSensing", "Expected":true, "Mode":"Sync", "Desc":"check the lid availability"}
+2026-12-04 10:45:13.8408 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=fpsa, type=MotorMoveAbsSeq, arg={"Target":"PlateStageY", "Args":{"NoLimit":false, "Pos":0.0}, "Mode":"Sync", "Desc":"moving the plate stage y motor to the checking position"}
+2026-12-04 10:45:14.0606 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=fpsa, type=MotorMoveAbsSeq, arg={"Target":"PlateStageX", "Args":{"NoLimit":false, "Pos":5.0}, "Mode":"Sync", "Desc":"moving the plate stage x motor to the checking position"}
+2026-12-04 10:45:14.3760 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=gcuf, type=MotorMoveAbsSeq, arg={"Target":"TroughProbeZ", "Args":{"NoLimit":false, "Pos":52.5}, "Mode":"Sync", "Desc":"moving the trough probe z motor to the dispense position"}
+2026-12-04 10:45:14.3809 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=fpsa, type=SensingAssertSeq, arg={"Target":"PlateSensing", "Expected":true, "Mode":"Sync", "Desc":"check the plate availability"}
+2026-12-04 10:45:14.3809 +07 INFO  [.NET TP Worker] SequenceExecutor | exec COMPLETE, pid=fpsa
+2026-12-04 10:45:15.3764 +07 INFO  [.NET TP Worker] SequenceExecutor | exec COMPLETE, pid=gcuf
+2026-12-04 10:45:15.3764 +07 INFO  [.NET TP Worker] ProtocolExecutor | exec-task COMPLETE, task=Asynchronously Conjoined
+2026-12-04 10:45:15.3764 +07 INFO  [.NET TP Worker] ProtocolExecutor | exec-task RUN, task=Breakpoint, args="Formulatrix.RE.Core.ProtocolTask.Secondary.BreakpointTask"
+2026-12-04 10:45:15.3797 +07 INFO  [.NET TP Worker] SubTask | sub-task RUN, desc=Breakpoint
+2026-12-04 10:45:15.3797 +07 INFO  [.NET TP Worker] SequenceExecutor | exec BEGIN, pid=m3ve
+2026-12-04 10:45:15.3797 +07 INFO  [.NET TP Worker] SequenceExecutor | exec COMPLETE, pid=m3ve
+2026-12-04 10:45:15.3797 +07 INFO  [.NET TP Worker] ProtocolExecutor | exec-task COMPLETE, task=Breakpoint
+2026-12-04 10:45:15.3797 +07 INFO  [.NET TP Worker] ProtocolExecutor | exec-task RUN, task=Multi Pre-Dispense, args={"Sources":["Trough","External1"]}
+2026-12-04 10:45:15.3797 +07 INFO  [.NET TP Worker] SequenceExecutor | exec BEGIN, pid=rm5m
+2026-12-04 10:45:15.3797 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=rm5m, type=MotorMoveAbsSeq, arg={"Target":"LiquidHandlerZ", "Args":{"NoLimit":false, "Pos":90.0}, "Mode":"Async", "Id":"lhz1", "Desc":"moving the liquid handling z motor to the pre-dispense position"}
+2026-12-04 10:45:15.3797 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=rm5m, type=TriActuatorSeq, arg={"Target":"Dispenser1", "State":"Max", "Mode":"Async", "Id":"ta-Dispenser1", "Desc":"moving the Dispenser1 z motor to the max position"}
+2026-12-04 10:45:15.3797 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=rm5m, type=TriActuatorSeq, arg={"Target":"Dispenser2", "State":"Max", "Mode":"Async", "Id":"ta-Dispenser2", "Desc":"moving the Dispenser2 z motor to the max position"}
+2026-12-04 10:45:15.3797 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=rm5m, type=WaitAsynchronousItemsSeq, arg={"Ids":["lhz1","ta-Dispenser1","ta-Dispenser2"], "Mode":"Sync", "Desc":"wait for the motors to be completely moved"}
+2026-12-04 10:45:16.8030 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=rm5m, type=ValveSetSeq, arg={"Valves":["CleanMainWaste"], "Mode":"Sync", "Desc":"open the main waste valve"}
+2026-12-04 10:45:16.8030 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=rm5m, type=PumpTargetSeq, arg={"Target":"CleanWaste", "Value":80.0, "Mode":"Sync", "Desc":"set the waste pump target to 80%"}
+2026-12-04 10:45:16.8030 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=rm5m, type=PumpStateSeq, arg={"Target":"CleanWaste", "Value":true, "Mode":"Sync", "Desc":"set the waste pump state to active"}
+2026-12-04 10:45:16.8030 +07 INFO  [.NET TP Worker] SequenceExecutor | exec GROUP BEGIN, pid=rm5m/Dispenser1
+2026-12-04 10:45:16.8030 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=rm5m/Dispenser1, type=PeristalticHomeSeq, arg={"Target":"Dispenser1", "Backward":false, "Mode":"Sync", "Desc":"homing the Dispenser1 peristaltic pump"}
+2026-12-04 10:45:16.8030 +07 INFO  [.NET TP Worker] SequenceExecutor | exec GROUP BEGIN, pid=rm5m/Dispenser2
+2026-12-04 10:45:16.8030 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=rm5m/Dispenser2, type=PeristalticHomeSeq, arg={"Target":"Dispenser2", "Backward":false, "Mode":"Sync", "Desc":"homing the Dispenser2 peristaltic pump"}
+2026-12-04 10:45:16.8030 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=rm5m, type=WaitAsynchronousItemsSeq, arg={"Ids":["Dispenser1","Dispenser2"], "Mode":"Sync", "Desc":"waiting for the peristaltic pumps"}
+2026-12-04 10:45:17.8148 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=rm5m/Dispenser1, type=PeristalticAbsSeq, arg={"Target":"Dispenser1", "Args":{"Step":10.0}, "Mode":"Sync", "Desc":"moving the Dispenser1 peristaltic pump to the initial position"}
+2026-12-04 10:45:17.8148 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=rm5m/Dispenser2, type=PeristalticAbsSeq, arg={"Target":"Dispenser2", "Args":{"Step":2.0}, "Mode":"Sync", "Desc":"moving the Dispenser2 peristaltic pump to the initial position"}
+2026-12-04 10:45:18.0298 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=rm5m/Dispenser1, type=PeristalticDoseSeq, arg={"Target":"Dispenser1", "Args":{"Dose":112, "Direction":"Clockwise", "Vel":800.0, "Acc":100000.0}, "Mode":"Sync", "Desc":"priming the Dispenser1 peristaltic pump"}
+2026-12-04 10:45:18.0298 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=rm5m/Dispenser2, type=PeristalticDoseSeq, arg={"Target":"Dispenser2", "Args":{"Dose":8, "Direction":"Clockwise"}, "Mode":"Sync", "Desc":"pre-dispensing the Dispenser2 peristaltic pump"}
+2026-12-04 10:45:18.6960 +07 INFO  [.NET TP Worker] SequenceExecutor | exec GROUP END, pid=rm5m/Dispenser2
+2026-12-04 10:45:25.3607 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=rm5m/Dispenser1, type=PeristalticDoseSeq, arg={"Target":"Dispenser1", "Args":{"Dose":8, "Direction":"Clockwise"}, "Mode":"Sync", "Desc":"pre-dispensing the Dispenser1 peristaltic pump"}
+2026-12-04 10:45:26.0266 +07 INFO  [.NET TP Worker] SequenceExecutor | exec GROUP END, pid=rm5m/Dispenser1
+2026-12-04 10:45:26.0266 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=rm5m, type=TriActuatorSeq, arg={"Target":"Dispenser1", "State":"Min", "Mode":"Async", "Id":"ta-Dispenser1", "Desc":"moving the Dispenser1 z motor to the min position"}
+2026-12-04 10:45:26.0266 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=rm5m, type=TriActuatorSeq, arg={"Target":"Dispenser2", "State":"Min", "Mode":"Async", "Id":"ta-Dispenser2", "Desc":"moving the Dispenser2 z motor to the min position"}
+2026-12-04 10:45:26.0266 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=rm5m, type=MotorMoveLimitLowSeq, arg={"Target":"LiquidHandlerZ", "Args":{}, "Mode":"Async", "Id":"lhz1", "Desc":"moving the liquid handler z motor to the lower limit position"}
+2026-12-04 10:45:26.0266 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=rm5m, type=WaitAsynchronousItemsSeq, arg={"Ids":["lhz1","ta-Dispenser1","ta-Dispenser2"], "Mode":"Sync", "Desc":"wait for the motors to be completely moved"}
+2026-12-04 10:45:27.4589 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=rm5m, type=PumpStateSeq, arg={"Target":"CleanWaste", "Value":false, "Mode":"Sync", "Desc":"set the waste pump state to inactive"}
+2026-12-04 10:45:27.4589 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=rm5m, type=ValveClearSeq, arg={"Valves":["CleanMainWaste"], "Mode":"Sync", "Desc":"close the main waste valve"}
+2026-12-04 10:45:27.4589 +07 INFO  [.NET TP Worker] SequenceExecutor | exec WAIT, pid=rm5m, message=8 background items to complete..
+2026-12-04 10:45:27.4589 +07 INFO  [.NET TP Worker] SequenceExecutor | exec COMPLETE, pid=rm5m
+2026-12-04 10:45:27.4589 +07 INFO  [.NET TP Worker] ProtocolExecutor | exec-task COMPLETE, task=Multi Pre-Dispense
+2026-12-04 10:45:27.4589 +07 INFO  [.NET TP Worker] ProtocolExecutor | exec-task RUN, task=Breakpoint, args="Formulatrix.RE.Core.ProtocolTask.Secondary.BreakpointTask"
+2026-12-04 10:45:27.4589 +07 INFO  [.NET TP Worker] SubTask | sub-task RUN, desc=Breakpoint
+2026-12-04 10:45:27.4589 +07 INFO  [.NET TP Worker] SequenceExecutor | exec BEGIN, pid=ueep
+2026-12-04 10:45:27.4589 +07 INFO  [.NET TP Worker] SequenceExecutor | exec COMPLETE, pid=ueep
+2026-12-04 10:45:27.4589 +07 INFO  [.NET TP Worker] ProtocolExecutor | exec-task COMPLETE, task=Breakpoint
+2026-12-04 10:45:27.4589 +07 INFO  [.NET TP Worker] ProtocolExecutor | exec-task RUN, task=Media Exchange Multiple, args={"Parameter":{"IsTiltAspirate":false, "IsTiltDispense":false, "FlowRateLevelAspirate":"id7", "FlowRateLevelDispense":"id5", "ZTravelRateLevelAspirate":"id3", "DelayLevelAspirate":"id1", "VolumeAspirate":{"Volume":0.0}, "VolumeDispense":[{"Key":"Trough", "Value":{"Volume":500.0}},{"Key":"External1", "Value":{"Volume":500.0}}], "AspirateMode":"SingleColumn"}, "DynamicDelay":"Formulatrix.RE.Core.ProtocolTask.Options.DynamicDelayPassOptions", "InterColumnClean":"Formulatrix.RE.Core.ProtocolTask.Options.InterColumnCleanPassOptions"}
+2026-12-04 10:45:27.4589 +07 WARN  [.NET TP Worker] ProtocolAspirateDataManager | Failed to load data for labware=Greiner Microplate 1 Well Rectangular, condition=Flat, The calculated Z-offset might be incorrect
+2026-12-04 10:45:27.4862 +07 INFO  [.NET TP Worker] SubTask | sub-task RUN, desc=asp-prep
+2026-12-04 10:45:27.4862 +07 INFO  [.NET TP Worker] SequenceExecutor | exec BEGIN, pid=bzsa
+2026-12-04 10:45:27.4862 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=bzsa, type=PumpStateSeq, arg={"Target":"Aspirator", "Value":false, "Mode":"Sync", "Desc":"set the aspirator pump state to inactive"}
+2026-12-04 10:45:27.4862 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=bzsa, type=MotorMoveLimitLowSeq, arg={"Target":"LiquidHandlerZ", "Args":{}, "Mode":"Async", "Id":"lhz1", "Desc":"moving the lh head z motor to the lower limit position"}
+2026-12-04 10:45:27.4862 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=bzsa, type=TriActuatorSeq, arg={"Target":"Aspirator", "State":"Mid", "Mode":"Async", "Id":"taz2", "Desc":"moving the aspirator z motor to the min position"}
+2026-12-04 10:45:27.4862 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=bzsa, type=WaitAsynchronousItemsSeq, arg={"Ids":["lhz1","taz2"], "Mode":"Sync", "Desc":"wait for the motors to be completely moved"}
+2026-12-04 10:45:27.4862 +07 INFO  [.NET TP Worker] SequenceExecutor | exec WAIT, pid=bzsa, message=2 background items to complete..
+2026-12-04 10:45:27.4862 +07 INFO  [.NET TP Worker] SequenceExecutor | exec COMPLETE, pid=bzsa
+2026-12-04 10:45:27.4862 +07 INFO  [.NET TP Worker] SubTask | sub-task RUN, desc=exchange-asp_col=1-x=19.00-y=143.11-z=43.09-tilt=False
+2026-12-04 10:45:27.4879 +07 INFO  [.NET TP Worker] SequenceExecutor | exec BEGIN, pid=dvzf
+2026-12-04 10:45:27.4879 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=dvzf, type=MotorMoveAbsSeq, arg={"Target":"PlateStageX", "Args":{"NoLimit":false, "Pos":19.0}, "Mode":"Async", "Id":"b1gp"}
+2026-12-04 10:45:27.4879 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=dvzf, type=MotorMoveAbsSeq, arg={"Target":"PlateStageY", "Args":{"NoLimit":false, "Pos":143.10559999999998}, "Mode":"Async", "Id":"gmry"}
+2026-12-04 10:45:27.4879 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=dvzf, type=WaitAsynchronousItemsSeq, arg={"Ids":["b1gp","gmry"], "Mode":"Sync"}
+2026-12-04 10:45:28.6515 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=dvzf, type=TriActuatorSeq, arg={"Target":"Aspirator", "State":"Max", "Mode":"Async", "Id":"3wbj"}
+2026-12-04 10:45:28.6515 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=dvzf, type=MotorMoveAbsSeq, arg={"Target":"LiquidHandlerZ", "Args":{"NoLimit":false, "Pos":32.09}, "Mode":"Async", "Id":"ennv"}
+2026-12-04 10:45:28.6515 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=dvzf, type=WaitAsynchronousItemsSeq, arg={"Ids":["3wbj","ennv"], "Mode":"Sync"}
+2026-12-04 10:45:29.5176 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=dvzf, type=AspValveSetSeq, arg={"Valves":["Valve1"], "Mode":"Sync"}
+2026-12-04 10:45:29.5176 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=dvzf, type=PumpTargetSeq, arg={"Target":"Aspirator", "Value":80.0, "Mode":"Sync"}
+2026-12-04 10:45:29.5190 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=dvzf, type=PumpStateSeq, arg={"Target":"Aspirator", "Value":true, "Mode":"Sync"}
+2026-12-04 10:45:29.5190 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=dvzf, type=MotorMoveAbsSeq, arg={"Target":"LiquidHandlerZ", "Args":{"NoLimit":false, "Pos":43.08999999999999, "Vel":5.0}, "Mode":"Sync"}
+2026-12-04 10:45:31.8352 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=dvzf, type=NoOperationSeq, arg={"DurationMs":1000, "Mode":"Sync"}
+2026-12-04 10:45:32.8516 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=dvzf, type=PumpStateSeq, arg={"Target":"Aspirator", "Value":false, "Mode":"Sync"}
+2026-12-04 10:45:32.8516 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=dvzf, type=AspValveClearSeq, arg={"Valves":["Valve1"], "Mode":"Sync"}
+2026-12-04 10:45:32.8516 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=dvzf, type=MotorMoveAbsSeq, arg={"Target":"LiquidHandlerZ", "Args":{"NoLimit":false, "Pos":30.09}, "Mode":"Async", "Id":"25tt"}
+2026-12-04 10:45:32.8516 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=dvzf, type=TriActuatorSeq, arg={"Target":"Aspirator", "State":"Mid", "Mode":"Async", "Id":"idnw"}
+2026-12-04 10:45:32.8516 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=dvzf, type=WaitAsynchronousItemsSeq, arg={"Ids":["25tt","idnw"], "Mode":"Sync"}
+2026-12-04 10:45:33.6873 +07 INFO  [.NET TP Worker] SequenceExecutor | exec WAIT, pid=dvzf, message=6 background items to complete..
+2026-12-04 10:45:33.6873 +07 INFO  [.NET TP Worker] SequenceExecutor | exec COMPLETE, pid=dvzf
+2026-12-04 10:45:33.6925 +07 INFO  [.NET TP Worker] SubTask | sub-task RUN, desc=exchange-dsp_col=1-x=19.00-y=134.17-z=47.54-dose=13-tilt=False
+2026-12-04 10:45:33.6925 +07 INFO  [.NET TP Worker] SequenceExecutor | exec BEGIN, pid=nvlj
+2026-12-04 10:45:33.6925 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=nvlj, type=MotorMoveAbsSeq, arg={"Target":"PlateStageX", "Args":{"NoLimit":false, "Pos":19.0}, "Mode":"Async", "Id":"3gk2"}
+2026-12-04 10:45:33.6925 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=nvlj, type=MotorMoveAbsSeq, arg={"Target":"PlateStageY", "Args":{"NoLimit":false, "Pos":134.1738013719744}, "Mode":"Async", "Id":"lp2c"}
+2026-12-04 10:45:33.6925 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=nvlj, type=WaitAsynchronousItemsSeq, arg={"Ids":["3gk2","lp2c"], "Mode":"Sync"}
+2026-12-04 10:45:34.1191 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=nvlj, type=TriActuatorSeq, arg={"Target":"Dispenser1", "State":"Max", "Mode":"Async", "Id":"crlv"}
+2026-12-04 10:45:34.1191 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=nvlj, type=MotorMoveAbsSeq, arg={"Target":"LiquidHandlerZ", "Args":{"NoLimit":false, "Pos":47.53999999999999}, "Mode":"Async", "Id":"uxwf"}
+2026-12-04 10:45:34.1191 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=nvlj, type=WaitAsynchronousItemsSeq, arg={"Ids":["crlv","uxwf"], "Mode":"Sync"}
+2026-12-04 10:45:35.2876 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=nvlj, type=PeristalticDoseSeq, arg={"Target":"Dispenser1", "Args":{"Dose":13, "Direction":"Clockwise", "Vel":1500.0}, "Mode":"Sync"}
+2026-12-04 10:45:36.0351 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=nvlj, type=MotorMoveAbsSeq, arg={"Target":"LiquidHandlerZ", "Args":{"NoLimit":false, "Pos":42.489999999999995}, "Mode":"Async", "Id":"ictw"}
+2026-12-04 10:45:36.0351 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=nvlj, type=TriActuatorSeq, arg={"Target":"Dispenser1", "State":"Min", "Mode":"Async", "Id":"ye4z"}
+2026-12-04 10:45:36.0351 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=nvlj, type=WaitAsynchronousItemsSeq, arg={"Ids":["ictw","ye4z"], "Mode":"Sync"}
+2026-12-04 10:45:37.2015 +07 INFO  [.NET TP Worker] SequenceExecutor | exec WAIT, pid=nvlj, message=6 background items to complete..
+2026-12-04 10:45:37.2015 +07 INFO  [.NET TP Worker] SequenceExecutor | exec COMPLETE, pid=nvlj
+2026-12-04 10:45:37.2015 +07 INFO  [.NET TP Worker] SubTask | sub-task RUN, desc=exchange-dsp_col=1-x=19.00-y=125.17-z=47.54-dose=13-tilt=False
+2026-12-04 10:45:37.2015 +07 INFO  [.NET TP Worker] SequenceExecutor | exec BEGIN, pid=qtyc
+2026-12-04 10:45:37.2015 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=qtyc, type=MotorMoveAbsSeq, arg={"Target":"PlateStageX", "Args":{"NoLimit":false, "Pos":19.0}, "Mode":"Async", "Id":"hasp"}
+2026-12-04 10:45:37.2015 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=qtyc, type=MotorMoveAbsSeq, arg={"Target":"PlateStageY", "Args":{"NoLimit":false, "Pos":125.17380137197442}, "Mode":"Async", "Id":"ytan"}
+2026-12-04 10:45:37.2015 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=qtyc, type=WaitAsynchronousItemsSeq, arg={"Ids":["hasp","ytan"], "Mode":"Sync"}
+2026-12-04 10:45:37.6179 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=qtyc, type=TriActuatorSeq, arg={"Target":"Dispenser2", "State":"Max", "Mode":"Async", "Id":"jt4f"}
+2026-12-04 10:45:37.6179 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=qtyc, type=MotorMoveAbsSeq, arg={"Target":"LiquidHandlerZ", "Args":{"NoLimit":false, "Pos":47.53999999999999}, "Mode":"Async", "Id":"2h1f"}
+2026-12-04 10:45:37.6179 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=qtyc, type=WaitAsynchronousItemsSeq, arg={"Ids":["jt4f","2h1f"], "Mode":"Sync"}
+2026-12-04 10:45:38.7514 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=qtyc, type=PeristalticDoseSeq, arg={"Target":"Dispenser2", "Args":{"Dose":13, "Direction":"Clockwise", "Vel":1500.0}, "Mode":"Sync"}
+2026-12-04 10:45:39.5025 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=qtyc, type=MotorMoveAbsSeq, arg={"Target":"LiquidHandlerZ", "Args":{"NoLimit":false, "Pos":0.0}, "Mode":"Async", "Id":"iiur"}
+2026-12-04 10:45:39.5025 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=qtyc, type=TriActuatorSeq, arg={"Target":"Dispenser2", "State":"Min", "Mode":"Async", "Id":"yyl3"}
+2026-12-04 10:45:39.5025 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=qtyc, type=WaitAsynchronousItemsSeq, arg={"Ids":["iiur","yyl3"], "Mode":"Sync"}
+2026-12-04 10:45:40.6352 +07 INFO  [.NET TP Worker] SequenceExecutor | exec WAIT, pid=qtyc, message=6 background items to complete..
+2026-12-04 10:45:40.6352 +07 INFO  [.NET TP Worker] SequenceExecutor | exec COMPLETE, pid=qtyc
+2026-12-04 10:45:40.6352 +07 INFO  [.NET TP Worker] SubTask | sub-task RUN, desc=exc-cu
+2026-12-04 10:45:40.6352 +07 INFO  [.NET TP Worker] SequenceExecutor | exec BEGIN, pid=ugmr
+2026-12-04 10:45:40.6352 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=ugmr, type=MotorMoveLimitLowSeq, arg={"Target":"LiquidHandlerZ", "Args":{}, "Mode":"Async", "Id":"j2sc"}
+2026-12-04 10:45:40.6352 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=ugmr, type=TriActuatorSeq, arg={"Target":"Aspirator", "State":"Mid", "Mode":"Async", "Id":"zsyo"}
+2026-12-04 10:45:40.6352 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=ugmr, type=TriActuatorSeq, arg={"Target":"Dispenser1", "State":"Min", "Mode":"Async", "Id":"id2m"}
+2026-12-04 10:45:40.6352 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=ugmr, type=WaitAsynchronousItemsSeq, arg={"Ids":["j2sc","zsyo","id2m"], "Mode":"Sync"}
+2026-12-04 10:45:40.6352 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=ugmr, type=TiltActuatorSeq, arg={"Engage":false, "Mode":"Sync"}
+2026-12-04 10:45:41.1379 +07 INFO  [.NET TP Worker] SequenceExecutor | exec WAIT, pid=ugmr, message=3 background items to complete..
+2026-12-04 10:45:41.1379 +07 INFO  [.NET TP Worker] SequenceExecutor | exec COMPLETE, pid=ugmr
+2026-12-04 10:45:41.1379 +07 INFO  [.NET TP Worker] SubTask | sub-task RUN, desc=asp-post
+2026-12-04 10:45:41.1379 +07 INFO  [.NET TP Worker] SequenceExecutor | exec BEGIN, pid=lq1s
+2026-12-04 10:45:41.1379 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=lq1s, type=PumpStateSeq, arg={"Target":"Aspirator", "Value":false, "Mode":"Sync", "Desc":"set the aspirator pump state to inactive"}
+2026-12-04 10:45:41.1379 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=lq1s, type=MotorMoveAbsSeq, arg={"Target":"PlateStageX", "Args":{"NoLimit":false, "Pos":-1.5}, "Mode":"Async", "Id":"plx1", "Desc":"moving the plate stage x motor to the lid pickup position"}
+2026-12-04 10:45:41.1379 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=lq1s, type=MotorMoveAbsSeq, arg={"Target":"PlateStageY", "Args":{"NoLimit":false, "Pos":0.0}, "Mode":"Async", "Id":"ply2", "Desc":"moving the plate stage y motor to the lid pickup position"}
+2026-12-04 10:45:41.1379 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=lq1s, type=WaitAsynchronousItemsSeq, arg={"Ids":["plx1","ply2"], "Mode":"Sync", "Desc":"wait for the motors to be completely moved"}
+2026-12-04 10:45:42.1854 +07 INFO  [.NET TP Worker] SequenceExecutor | exec WAIT, pid=lq1s, message=2 background items to complete..
+2026-12-04 10:45:42.1854 +07 INFO  [.NET TP Worker] SequenceExecutor | exec COMPLETE, pid=lq1s
+2026-12-04 10:45:42.1854 +07 INFO  [.NET TP Worker] ProtocolExecutor | exec-task COMPLETE, task=Media Exchange Multiple
+2026-12-04 10:45:42.1854 +07 INFO  [.NET TP Worker] ProtocolExecutor | exec-task RUN, task=Breakpoint, args="Formulatrix.RE.Core.ProtocolTask.Secondary.BreakpointTask"
+2026-12-04 10:45:42.1854 +07 INFO  [.NET TP Worker] SubTask | sub-task RUN, desc=Breakpoint
+2026-12-04 10:45:42.1854 +07 INFO  [.NET TP Worker] SequenceExecutor | exec BEGIN, pid=anl5
+2026-12-04 10:45:42.1854 +07 INFO  [.NET TP Worker] SequenceExecutor | exec COMPLETE, pid=anl5
+2026-12-04 10:45:42.1854 +07 INFO  [.NET TP Worker] ProtocolExecutor | exec-task COMPLETE, task=Breakpoint
+2026-12-04 10:45:42.1854 +07 INFO  [.NET TP Worker] ProtocolExecutor | exec-task RUN, task=Delay, args={"Duration":5}
+2026-12-04 10:45:46.7540 +07 INFO  [.NET TP Worker] ProtocolExecutor | exec-task COMPLETE, task=Delay
+2026-12-04 10:45:46.7540 +07 INFO  [.NET TP Worker] ProtocolExecutor | exec-task RUN, task=Breakpoint, args="Formulatrix.RE.Core.ProtocolTask.Secondary.BreakpointTask"
+2026-12-04 10:45:46.7540 +07 INFO  [.NET TP Worker] SubTask | sub-task RUN, desc=Breakpoint
+2026-12-04 10:45:46.7540 +07 INFO  [.NET TP Worker] SequenceExecutor | exec BEGIN, pid=h1xp
+2026-12-04 10:45:46.7540 +07 INFO  [.NET TP Worker] SequenceExecutor | exec COMPLETE, pid=h1xp
+2026-12-04 10:45:46.7540 +07 INFO  [.NET TP Worker] ProtocolExecutor | exec-task COMPLETE, task=Breakpoint
+2026-12-04 10:45:46.7540 +07 INFO  [.NET TP Worker] ProtocolExecutor | exec-task RUN, task=Plate Rocking, args={"Parameter":{"Intensity":"low", "Cycle":2}}
+2026-12-04 10:45:46.7540 +07 INFO  [.NET TP Worker] SubTask | sub-task RUN, desc=rock-prep
+2026-12-04 10:45:46.7540 +07 INFO  [.NET TP Worker] SequenceExecutor | exec BEGIN, pid=0ygr
+2026-12-04 10:45:46.7540 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=0ygr, type=MotorMoveAbsSeq, arg={"Target":"PlateStageX", "Args":{"NoLimit":false, "Pos":5.0}, "Mode":"Sync"}
+2026-12-04 10:45:47.1729 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=0ygr, type=MotorMoveAbsSeq, arg={"Target":"PlateStageY", "Args":{"NoLimit":false, "Pos":-1.0}, "Mode":"Sync"}
+2026-12-04 10:45:47.3854 +07 INFO  [.NET TP Worker] SequenceExecutor | exec COMPLETE, pid=0ygr
+2026-12-04 10:45:47.3854 +07 INFO  [.NET TP Worker] SubTask | sub-task RUN, desc=rock_cycle=1/2
+2026-12-04 10:45:47.3854 +07 INFO  [.NET TP Worker] SequenceExecutor | exec BEGIN, pid=t3yt
+2026-12-04 10:45:47.3854 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=t3yt, type=MotorMoveLimitUpSeq, arg={"Target":"PlateStageY", "Args":{"Vel":300.0, "Acc":550.0, "Jrk":2000.0}, "Mode":"Sync", "Desc":"moving the plate stage y motor to upper limit"}
+2026-12-04 10:45:49.1701 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=t3yt, type=MotorMoveLimitLowSeq, arg={"Target":"PlateStageY", "Args":{"Vel":300.0, "Acc":550.0, "Jrk":2000.0}, "Mode":"Sync", "Desc":"moving the plate stage y motor to lower limit"}
+2026-12-04 10:45:50.9681 +07 INFO  [.NET TP Worker] SequenceExecutor | exec COMPLETE, pid=t3yt
+2026-12-04 10:45:50.9681 +07 INFO  [.NET TP Worker] SubTask | sub-task RUN, desc=rock_cycle=2/2
+2026-12-04 10:45:50.9681 +07 INFO  [.NET TP Worker] SequenceExecutor | exec BEGIN, pid=zr03
+2026-12-04 10:45:50.9681 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=zr03, type=MotorMoveLimitUpSeq, arg={"Target":"PlateStageY", "Args":{"Vel":300.0, "Acc":550.0, "Jrk":2000.0}, "Mode":"Sync", "Desc":"moving the plate stage y motor to upper limit"}
+2026-12-04 10:45:52.7691 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=zr03, type=MotorMoveLimitLowSeq, arg={"Target":"PlateStageY", "Args":{"Vel":300.0, "Acc":550.0, "Jrk":2000.0}, "Mode":"Sync", "Desc":"moving the plate stage y motor to lower limit"}
+2026-12-04 10:45:54.5689 +07 INFO  [.NET TP Worker] SequenceExecutor | exec COMPLETE, pid=zr03
+2026-12-04 10:45:54.5689 +07 INFO  [.NET TP Worker] SubTask | sub-task RUN, desc=rock-post
+2026-12-04 10:45:54.5689 +07 INFO  [.NET TP Worker] SequenceExecutor | exec BEGIN, pid=g4ps
+2026-12-04 10:45:54.5689 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=g4ps, type=MotorMoveAbsSeq, arg={"Target":"PlateStageX", "Args":{"NoLimit":false, "Pos":5.0}, "Mode":"Sync"}
+2026-12-04 10:45:54.5689 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=g4ps, type=MotorMoveAbsSeq, arg={"Target":"PlateStageY", "Args":{"NoLimit":false, "Pos":-1.0}, "Mode":"Sync"}
+2026-12-04 10:45:54.5689 +07 INFO  [.NET TP Worker] SequenceExecutor | exec COMPLETE, pid=g4ps
+2026-12-04 10:45:54.5689 +07 INFO  [.NET TP Worker] ProtocolExecutor | exec-task COMPLETE, task=Plate Rocking
+2026-12-04 10:45:54.5689 +07 INFO  [.NET TP Worker] ProtocolExecutor | exec-task RUN, task=Breakpoint, args="Formulatrix.RE.Core.ProtocolTask.Secondary.BreakpointTask"
+2026-12-04 10:45:54.5689 +07 INFO  [.NET TP Worker] SubTask | sub-task RUN, desc=Breakpoint
+2026-12-04 10:45:54.5689 +07 INFO  [.NET TP Worker] SequenceExecutor | exec BEGIN, pid=bh3n
+2026-12-04 10:45:54.5689 +07 INFO  [.NET TP Worker] SequenceExecutor | exec COMPLETE, pid=bh3n
+2026-12-04 10:45:54.5689 +07 INFO  [.NET TP Worker] ProtocolExecutor | exec-task COMPLETE, task=Breakpoint
+2026-12-04 10:45:54.5689 +07 INFO  [.NET TP Worker] ProtocolExecutor | exec-task RUN, task=Media Exchange Multiple, args={"Parameter":{"IsTiltAspirate":false, "IsTiltDispense":false, "FlowRateLevelAspirate":"id7", "FlowRateLevelDispense":"id5", "ZTravelRateLevelAspirate":"id3", "DelayLevelAspirate":"id1", "VolumeAspirate":{"Volume":0.0}, "VolumeDispense":[{"Key":"Trough", "Value":{"Volume":500.0}},{"Key":"External1", "Value":{"Volume":500.0}}], "AspirateMode":"SingleColumn"}, "DynamicDelay":"Formulatrix.RE.Core.ProtocolTask.Options.DynamicDelayPassOptions", "InterColumnClean":"Formulatrix.RE.Core.ProtocolTask.Options.InterColumnCleanPassOptions"}
+2026-12-04 10:45:54.5689 +07 WARN  [.NET TP Worker] ProtocolAspirateDataManager | Failed to load data for labware=Greiner Microplate 1 Well Rectangular, condition=Flat, The calculated Z-offset might be incorrect
+2026-12-04 10:45:54.5867 +07 INFO  [.NET TP Worker] SubTask | sub-task RUN, desc=asp-prep
+2026-12-04 10:45:54.5867 +07 INFO  [.NET TP Worker] SequenceExecutor | exec BEGIN, pid=mcbs
+2026-12-04 10:45:54.5867 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=mcbs, type=PumpStateSeq, arg={"Target":"Aspirator", "Value":false, "Mode":"Sync", "Desc":"set the aspirator pump state to inactive"}
+2026-12-04 10:45:54.5867 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=mcbs, type=MotorMoveLimitLowSeq, arg={"Target":"LiquidHandlerZ", "Args":{}, "Mode":"Async", "Id":"lhz1", "Desc":"moving the lh head z motor to the lower limit position"}
+2026-12-04 10:45:54.5867 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=mcbs, type=TriActuatorSeq, arg={"Target":"Aspirator", "State":"Mid", "Mode":"Async", "Id":"taz2", "Desc":"moving the aspirator z motor to the min position"}
+2026-12-04 10:45:54.5867 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=mcbs, type=WaitAsynchronousItemsSeq, arg={"Ids":["lhz1","taz2"], "Mode":"Sync", "Desc":"wait for the motors to be completely moved"}
+2026-12-04 10:45:54.5867 +07 INFO  [.NET TP Worker] SequenceExecutor | exec WAIT, pid=mcbs, message=2 background items to complete..
+2026-12-04 10:45:54.5867 +07 INFO  [.NET TP Worker] SequenceExecutor | exec COMPLETE, pid=mcbs
+2026-12-04 10:45:54.5867 +07 INFO  [.NET TP Worker] SubTask | sub-task RUN, desc=exchange-asp_col=1-x=19.00-y=143.11-z=43.09-tilt=False
+2026-12-04 10:45:54.5867 +07 INFO  [.NET TP Worker] SequenceExecutor | exec BEGIN, pid=ypv4
+2026-12-04 10:45:54.5867 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=ypv4, type=MotorMoveAbsSeq, arg={"Target":"PlateStageX", "Args":{"NoLimit":false, "Pos":19.0}, "Mode":"Async", "Id":"fs3r"}
+2026-12-04 10:45:54.5867 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=ypv4, type=MotorMoveAbsSeq, arg={"Target":"PlateStageY", "Args":{"NoLimit":false, "Pos":143.10559999999998}, "Mode":"Async", "Id":"fgj4"}
+2026-12-04 10:45:54.5867 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=ypv4, type=WaitAsynchronousItemsSeq, arg={"Ids":["fs3r","fgj4"], "Mode":"Sync"}
+2026-12-04 10:45:55.7174 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=ypv4, type=TriActuatorSeq, arg={"Target":"Aspirator", "State":"Max", "Mode":"Async", "Id":"gpqc"}
+2026-12-04 10:45:55.7174 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=ypv4, type=MotorMoveAbsSeq, arg={"Target":"LiquidHandlerZ", "Args":{"NoLimit":false, "Pos":32.09}, "Mode":"Async", "Id":"1grj"}
+2026-12-04 10:45:55.7174 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=ypv4, type=WaitAsynchronousItemsSeq, arg={"Ids":["gpqc","1grj"], "Mode":"Sync"}
+2026-12-04 10:45:56.5513 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=ypv4, type=AspValveSetSeq, arg={"Valves":["Valve1"], "Mode":"Sync"}
+2026-12-04 10:45:56.5513 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=ypv4, type=PumpTargetSeq, arg={"Target":"Aspirator", "Value":80.0, "Mode":"Sync"}
+2026-12-04 10:45:56.5513 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=ypv4, type=PumpStateSeq, arg={"Target":"Aspirator", "Value":true, "Mode":"Sync"}
+2026-12-04 10:45:56.5513 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=ypv4, type=MotorMoveAbsSeq, arg={"Target":"LiquidHandlerZ", "Args":{"NoLimit":false, "Pos":43.08999999999999, "Vel":5.0}, "Mode":"Sync"}
+2026-12-04 10:45:58.8838 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=ypv4, type=NoOperationSeq, arg={"DurationMs":1000, "Mode":"Sync"}
+2026-12-04 10:45:59.8861 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=ypv4, type=PumpStateSeq, arg={"Target":"Aspirator", "Value":false, "Mode":"Sync"}
+2026-12-04 10:45:59.8861 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=ypv4, type=AspValveClearSeq, arg={"Valves":["Valve1"], "Mode":"Sync"}
+2026-12-04 10:45:59.8861 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=ypv4, type=MotorMoveAbsSeq, arg={"Target":"LiquidHandlerZ", "Args":{"NoLimit":false, "Pos":30.09}, "Mode":"Async", "Id":"u5xa"}
+2026-12-04 10:45:59.8861 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=ypv4, type=TriActuatorSeq, arg={"Target":"Aspirator", "State":"Mid", "Mode":"Async", "Id":"e1x1"}
+2026-12-04 10:45:59.8861 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=ypv4, type=WaitAsynchronousItemsSeq, arg={"Ids":["u5xa","e1x1"], "Mode":"Sync"}
+2026-12-04 10:46:00.8180 +07 INFO  [.NET TP Worker] SequenceExecutor | exec WAIT, pid=ypv4, message=6 background items to complete..
+2026-12-04 10:46:00.8180 +07 INFO  [.NET TP Worker] SequenceExecutor | exec COMPLETE, pid=ypv4
+2026-12-04 10:46:00.8180 +07 INFO  [.NET TP Worker] SubTask | sub-task RUN, desc=exchange-dsp_col=1-x=19.00-y=134.17-z=47.54-dose=13-tilt=False
+2026-12-04 10:46:00.8180 +07 INFO  [.NET TP Worker] SequenceExecutor | exec BEGIN, pid=fox5
+2026-12-04 10:46:00.8180 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=fox5, type=MotorMoveAbsSeq, arg={"Target":"PlateStageX", "Args":{"NoLimit":false, "Pos":19.0}, "Mode":"Async", "Id":"zhxp"}
+2026-12-04 10:46:00.8180 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=fox5, type=MotorMoveAbsSeq, arg={"Target":"PlateStageY", "Args":{"NoLimit":false, "Pos":134.1738013719744}, "Mode":"Async", "Id":"bko2"}
+2026-12-04 10:46:00.8180 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=fox5, type=WaitAsynchronousItemsSeq, arg={"Ids":["zhxp","bko2"], "Mode":"Sync"}
+2026-12-04 10:46:01.2348 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=fox5, type=TriActuatorSeq, arg={"Target":"Dispenser1", "State":"Max", "Mode":"Async", "Id":"nslv"}
+2026-12-04 10:46:01.2348 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=fox5, type=MotorMoveAbsSeq, arg={"Target":"LiquidHandlerZ", "Args":{"NoLimit":false, "Pos":47.53999999999999}, "Mode":"Async", "Id":"yaqa"}
+2026-12-04 10:46:01.2348 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=fox5, type=WaitAsynchronousItemsSeq, arg={"Ids":["nslv","yaqa"], "Mode":"Sync"}
+2026-12-04 10:46:02.4016 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=fox5, type=PeristalticDoseSeq, arg={"Target":"Dispenser1", "Args":{"Dose":13, "Direction":"Clockwise", "Vel":1500.0}, "Mode":"Sync"}
+2026-12-04 10:46:03.2493 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=fox5, type=MotorMoveAbsSeq, arg={"Target":"LiquidHandlerZ", "Args":{"NoLimit":false, "Pos":42.489999999999995}, "Mode":"Async", "Id":"mfiv"}
+2026-12-04 10:46:03.2493 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=fox5, type=TriActuatorSeq, arg={"Target":"Dispenser1", "State":"Min", "Mode":"Async", "Id":"jlam"}
+2026-12-04 10:46:03.2493 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=fox5, type=WaitAsynchronousItemsSeq, arg={"Ids":["mfiv","jlam"], "Mode":"Sync"}
+2026-12-04 10:46:04.3844 +07 INFO  [.NET TP Worker] SequenceExecutor | exec WAIT, pid=fox5, message=6 background items to complete..
+2026-12-04 10:46:04.3844 +07 INFO  [.NET TP Worker] SequenceExecutor | exec COMPLETE, pid=fox5
+2026-12-04 10:46:04.3844 +07 INFO  [.NET TP Worker] SubTask | sub-task RUN, desc=exchange-dsp_col=1-x=19.00-y=125.17-z=47.54-dose=13-tilt=False
+2026-12-04 10:46:04.3844 +07 INFO  [.NET TP Worker] SequenceExecutor | exec BEGIN, pid=gvk2
+2026-12-04 10:46:04.3844 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=gvk2, type=MotorMoveAbsSeq, arg={"Target":"PlateStageX", "Args":{"NoLimit":false, "Pos":19.0}, "Mode":"Async", "Id":"1hhc"}
+2026-12-04 10:46:04.3844 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=gvk2, type=MotorMoveAbsSeq, arg={"Target":"PlateStageY", "Args":{"NoLimit":false, "Pos":125.17380137197442}, "Mode":"Async", "Id":"csrr"}
+2026-12-04 10:46:04.3844 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=gvk2, type=WaitAsynchronousItemsSeq, arg={"Ids":["1hhc","csrr"], "Mode":"Sync"}
+2026-12-04 10:46:04.8167 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=gvk2, type=TriActuatorSeq, arg={"Target":"Dispenser2", "State":"Max", "Mode":"Async", "Id":"j3cm"}
+2026-12-04 10:46:04.8167 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=gvk2, type=MotorMoveAbsSeq, arg={"Target":"LiquidHandlerZ", "Args":{"NoLimit":false, "Pos":47.53999999999999}, "Mode":"Async", "Id":"0ay0"}
+2026-12-04 10:46:04.8167 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=gvk2, type=WaitAsynchronousItemsSeq, arg={"Ids":["j3cm","0ay0"], "Mode":"Sync"}
+2026-12-04 10:46:05.9668 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=gvk2, type=PeristalticDoseSeq, arg={"Target":"Dispenser2", "Args":{"Dose":13, "Direction":"Clockwise", "Vel":1500.0}, "Mode":"Sync"}
+2026-12-04 10:46:06.7160 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=gvk2, type=MotorMoveAbsSeq, arg={"Target":"LiquidHandlerZ", "Args":{"NoLimit":false, "Pos":0.0}, "Mode":"Async", "Id":"ie0d"}
+2026-12-04 10:46:06.7160 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=gvk2, type=TriActuatorSeq, arg={"Target":"Dispenser2", "State":"Min", "Mode":"Async", "Id":"msio"}
+2026-12-04 10:46:06.7160 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=gvk2, type=WaitAsynchronousItemsSeq, arg={"Ids":["ie0d","msio"], "Mode":"Sync"}
+2026-12-04 10:46:07.8511 +07 INFO  [.NET TP Worker] SequenceExecutor | exec WAIT, pid=gvk2, message=6 background items to complete..
+2026-12-04 10:46:07.8511 +07 INFO  [.NET TP Worker] SequenceExecutor | exec COMPLETE, pid=gvk2
+2026-12-04 10:46:07.8511 +07 INFO  [.NET TP Worker] SubTask | sub-task RUN, desc=exc-cu
+2026-12-04 10:46:07.8511 +07 INFO  [.NET TP Worker] SequenceExecutor | exec BEGIN, pid=xx3g
+2026-12-04 10:46:07.8511 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=xx3g, type=MotorMoveLimitLowSeq, arg={"Target":"LiquidHandlerZ", "Args":{}, "Mode":"Async", "Id":"mvik"}
+2026-12-04 10:46:07.8511 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=xx3g, type=TriActuatorSeq, arg={"Target":"Aspirator", "State":"Mid", "Mode":"Async", "Id":"1sxt"}
+2026-12-04 10:46:07.8511 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=xx3g, type=TriActuatorSeq, arg={"Target":"Dispenser1", "State":"Min", "Mode":"Async", "Id":"dezt"}
+2026-12-04 10:46:07.8511 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=xx3g, type=WaitAsynchronousItemsSeq, arg={"Ids":["mvik","1sxt","dezt"], "Mode":"Sync"}
+2026-12-04 10:46:07.8511 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=xx3g, type=TiltActuatorSeq, arg={"Engage":false, "Mode":"Sync"}
+2026-12-04 10:46:08.3657 +07 INFO  [.NET TP Worker] SequenceExecutor | exec WAIT, pid=xx3g, message=3 background items to complete..
+2026-12-04 10:46:08.3657 +07 INFO  [.NET TP Worker] SequenceExecutor | exec COMPLETE, pid=xx3g
+2026-12-04 10:46:08.3657 +07 INFO  [.NET TP Worker] SubTask | sub-task RUN, desc=asp-post
+2026-12-04 10:46:08.3657 +07 INFO  [.NET TP Worker] SequenceExecutor | exec BEGIN, pid=ma5z
+2026-12-04 10:46:08.3657 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=ma5z, type=PumpStateSeq, arg={"Target":"Aspirator", "Value":false, "Mode":"Sync", "Desc":"set the aspirator pump state to inactive"}
+2026-12-04 10:46:08.3657 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=ma5z, type=MotorMoveAbsSeq, arg={"Target":"PlateStageX", "Args":{"NoLimit":false, "Pos":-1.5}, "Mode":"Async", "Id":"plx1", "Desc":"moving the plate stage x motor to the lid pickup position"}
+2026-12-04 10:46:08.3657 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=ma5z, type=MotorMoveAbsSeq, arg={"Target":"PlateStageY", "Args":{"NoLimit":false, "Pos":0.0}, "Mode":"Async", "Id":"ply2", "Desc":"moving the plate stage y motor to the lid pickup position"}
+2026-12-04 10:46:08.3657 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=ma5z, type=WaitAsynchronousItemsSeq, arg={"Ids":["plx1","ply2"], "Mode":"Sync", "Desc":"wait for the motors to be completely moved"}
+2026-12-04 10:46:09.4004 +07 INFO  [.NET TP Worker] SequenceExecutor | exec WAIT, pid=ma5z, message=2 background items to complete..
+2026-12-04 10:46:09.4004 +07 INFO  [.NET TP Worker] SequenceExecutor | exec COMPLETE, pid=ma5z
+2026-12-04 10:46:09.4004 +07 INFO  [.NET TP Worker] ProtocolExecutor | exec-task COMPLETE, task=Media Exchange Multiple
+2026-12-04 10:46:09.4004 +07 INFO  [.NET TP Worker] ProtocolExecutor | exec-task RUN, task=Breakpoint, args="Formulatrix.RE.Core.ProtocolTask.Secondary.BreakpointTask"
+2026-12-04 10:46:09.4004 +07 INFO  [.NET TP Worker] SubTask | sub-task RUN, desc=Breakpoint
+2026-12-04 10:46:09.4004 +07 INFO  [.NET TP Worker] SequenceExecutor | exec BEGIN, pid=kljp
+2026-12-04 10:46:09.4004 +07 INFO  [.NET TP Worker] SequenceExecutor | exec COMPLETE, pid=kljp
+2026-12-04 10:46:09.4004 +07 INFO  [.NET TP Worker] ProtocolExecutor | exec-task COMPLETE, task=Breakpoint
+2026-12-04 10:46:09.4004 +07 INFO  [.NET TP Worker] ProtocolExecutor | exec-task RUN, task=Probe Retract with Drawback, args="Formulatrix.RE.Core.ProtocolTask.Secondary.ProbeRetractDrawbackTask"
+2026-12-04 10:46:09.4004 +07 INFO  [.NET TP Worker] SequenceExecutor | exec BEGIN, pid=4q2b
+2026-12-04 10:46:09.4004 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=4q2b, type=MotorMoveAbsSeq, arg={"Target":"TroughProbeR", "Args":{"NoLimit":false, "Pos":53.0}, "Mode":"Sync", "Desc":"moving the trough probe r motor to the recovery position"}
+2026-12-04 10:46:09.4004 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=4q2b, type=MotorMoveAbsSeq, arg={"Target":"TroughProbeZ", "Args":{"NoLimit":false, "Pos":18.0}, "Mode":"Sync", "Desc":"moving the trough probe z motor to the recovery position"}
+2026-12-04 10:46:10.1716 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=4q2b, type=PeristalticDoseSeq, arg={"Target":"Dispenser1", "Args":{"Dose":31, "Direction":"CounterClockwise", "Vel":250.0}, "Mode":"Async", "Id":"pdp0", "Desc":"rotating the primary PP backwards"}
+2026-12-04 10:46:10.1716 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=4q2b, type=MotorMoveAbsSeq, arg={"Target":"LiquidHandlerZ", "Args":{"NoLimit":false, "Pos":90.0}, "Mode":"Async", "Id":"mmd1", "Desc":"moving the lh head z motor to the pre-dispense position"}
+2026-12-04 10:46:10.1716 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=4q2b, type=TriActuatorSeq, arg={"Target":"Dispenser1", "State":"Max", "Mode":"Async", "Id":"taz3", "Desc":"moving the dispenser z 1 motor to the max position"}
+2026-12-04 10:46:10.1716 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=4q2b, type=WaitAsynchronousItemsSeq, arg={"Ids":["pdp0","mmd1","taz3"], "Mode":"Sync", "Desc":"wait until drawback and the motor movement to be done"}
+2026-12-04 10:46:16.5428 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=4q2b, type=MotorMoveAbsSeq, arg={"Target":"LiquidHandlerZ", "Args":{"NoLimit":false, "Pos":93.0}, "Mode":"Sync", "Desc":"moving the lh head z motor to the clean position"}
+2026-12-04 10:46:16.8700 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=4q2b, type=PeristalticDoseSeq, arg={"Target":"Dispenser1", "Args":{"Dose":10, "Direction":"Clockwise", "Vel":250.0}, "Mode":"Sync", "Desc":"rotating the dispenser 1 PP forwards to prevent any droplet from hanging after recovery"}
+2026-12-04 10:46:19.0952 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=4q2b, type=PeristalticDoseSeq, arg={"Target":"Dispenser1", "Args":{"Dose":2, "Direction":"CounterClockwise", "Vel":250.0}, "Mode":"Sync", "Desc":"rotating the primary PP backward to prevent any droplet from hanging after siphoning"}
+2026-12-04 10:46:19.6468 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=4q2b, type=MotorMoveLimitLowSeq, arg={"Target":"TroughProbeZ", "Args":{}, "Mode":"Sync", "Desc":"moving the trough probe z motor to the lower limit position"}
+2026-12-04 10:46:20.3090 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=4q2b, type=MotorMoveLimitLowSeq, arg={"Target":"LiquidHandlerZ", "Args":{}, "Mode":"Async", "Id":"lhz1", "Desc":"moving the lh head z motor to the lower limit position"}
+2026-12-04 10:46:20.3090 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=4q2b, type=TriActuatorSeq, arg={"Target":"Dispenser1", "State":"Min", "Mode":"Async", "Id":"adz2", "Desc":"moving the dispenser z 1 motor to the min position"}
+2026-12-04 10:46:20.3090 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=4q2b, type=MotorMoveAbsFracSeq, arg={"Target":"TroughProbeR", "Args":{"NoLimit":false, "Pos":3.7, "VelFrac":0.2, "AccFrac":0.5}, "Mode":"Async", "Id":"tpr3", "Desc":"moving the trough probe r motor to the cleaning position"}
+2026-12-04 10:46:20.3090 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=4q2b, type=WaitAsynchronousItemsSeq, arg={"Ids":["lhz1","adz2","tpr3"], "Mode":"Sync", "Desc":"wait until the motor movement to be done"}
+2026-12-04 10:46:23.7620 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=4q2b, type=MotorHomeSeq, arg={"Target":"TroughProbeR", "Mode":"Sync", "Desc":"homing the trough probe r motor"}
+2026-12-04 10:46:24.0241 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=4q2b, type=MotorMoveAbsFracSeq, arg={"Target":"TroughProbeR", "Args":{"NoLimit":false, "Pos":3.7, "VelFrac":0.2, "AccFrac":0.5}, "Mode":"Sync", "Desc":"moving the trough probe r motor to the cleaning position"}
+2026-12-04 10:46:24.5834 +07 INFO  [.NET TP Worker] SequenceExecutor | exec WAIT, pid=4q2b, message=6 background items to complete..
+2026-12-04 10:46:24.5834 +07 INFO  [.NET TP Worker] SequenceExecutor | exec COMPLETE, pid=4q2b
+2026-12-04 10:46:24.5834 +07 INFO  [.NET TP Worker] ProtocolExecutor | exec-task COMPLETE, task=Probe Retract with Drawback
+2026-12-04 10:46:24.5834 +07 INFO  [.NET TP Worker] ProtocolExecutor | exec-task RUN, task=Breakpoint, args="Formulatrix.RE.Core.ProtocolTask.Secondary.BreakpointTask"
+2026-12-04 10:46:24.5834 +07 INFO  [.NET TP Worker] SubTask | sub-task RUN, desc=Breakpoint
+2026-12-04 10:46:24.5834 +07 INFO  [.NET TP Worker] SequenceExecutor | exec BEGIN, pid=gd1x
+2026-12-04 10:46:24.5834 +07 INFO  [.NET TP Worker] SequenceExecutor | exec COMPLETE, pid=gd1x
+2026-12-04 10:46:24.5834 +07 INFO  [.NET TP Worker] ProtocolExecutor | exec-task COMPLETE, task=Breakpoint
+2026-12-04 10:46:24.5834 +07 INFO  [.NET TP Worker] ProtocolExecutor | exec-task RUN, task=Post-Dispense, args={"Source":"Trough"}
+2026-12-04 10:46:24.5834 +07 INFO  [.NET TP Worker] SequenceExecutor | exec BEGIN, pid=bfn1
+2026-12-04 10:46:24.5834 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=bfn1, type=MotorMoveAbsSeq, arg={"Target":"LiquidHandlerZ", "Args":{"NoLimit":false, "Pos":90.0}, "Mode":"Async", "Id":"lhz1", "Desc":"moving the lh head z motor to the pre-dispense position"}
+2026-12-04 10:46:24.5834 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=bfn1, type=TriActuatorSeq, arg={"Target":"Dispenser1", "State":"Max", "Mode":"Async", "Id":"tad2", "Desc":"moving the Dispenser1 z motor to the max position"}
+2026-12-04 10:46:24.5834 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=bfn1, type=WaitAsynchronousItemsSeq, arg={"Ids":["lhz1","tad2"], "Mode":"Sync", "Desc":"wait for the motors to be completely moved"}
+2026-12-04 10:46:26.0147 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=bfn1, type=ValveSetSeq, arg={"Valves":["CleanMainWaste"], "Mode":"Sync", "Desc":"open the main waste valve"}
+2026-12-04 10:46:26.0147 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=bfn1, type=PumpTargetSeq, arg={"Target":"CleanWaste", "Value":80.0, "Mode":"Sync", "Desc":"set the waste pump target to 80%"}
+2026-12-04 10:46:26.0147 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=bfn1, type=PumpStateSeq, arg={"Target":"CleanWaste", "Value":true, "Mode":"Sync", "Desc":"set the waste pump state to active"}
+2026-12-04 10:46:26.0147 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=bfn1, type=PeristalticDoseSeq, arg={"Target":"Dispenser1", "Args":{"Dose":60, "Direction":"Clockwise", "Vel":250.0}, "Mode":"Sync", "Desc":"dosing the dispenser 1 peristaltic pump"}
+2026-12-04 10:46:38.2038 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=bfn1, type=CleanValveSetSeq, arg={"Valves":["Dsp1Clean"], "Mode":"Sync", "Desc":"open the Dispenser1 clean station valve"}
+2026-12-04 10:46:38.2038 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=bfn1, type=CleanValveSourceSetSeq, arg={"Source":"Source2", "Mode":"Sync", "Desc":"switch the cleaning source valve"}
+2026-12-04 10:46:38.2038 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=bfn1, type=PumpTargetSeq, arg={"Target":"CleanSource2", "Value":15.0, "Mode":"Sync", "Desc":"set the clean pump target to 15%"}
+2026-12-04 10:46:38.2038 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=bfn1, type=PumpStateSeq, arg={"Target":"CleanSource2", "Value":true, "Mode":"Sync", "Desc":"set the waste pump state to active"}
+2026-12-04 10:46:38.2038 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=bfn1, type=NoOperationSeq, arg={"DurationMs":1000, "Mode":"Sync", "Desc":"no operation for 1000ms"}
+2026-12-04 10:46:39.2069 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=bfn1, type=PumpStateSeq, arg={"Target":"CleanSource2", "Value":false, "Mode":"Sync", "Desc":"set the clean pump state to inactive"}
+2026-12-04 10:46:39.2069 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=bfn1, type=CleanValveClearSeq, arg={"Valves":["Dsp1Clean"], "Mode":"Sync", "Desc":"close the Dispenser1 clean station valves"}
+2026-12-04 10:46:39.2069 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=bfn1, type=MotorMoveAbsFracSeq, arg={"Target":"LiquidHandlerZ", "Args":{"NoLimit":false, "Pos":93.0, "VelFrac":0.01}, "Mode":"Sync", "Desc":"moving the lh head z motor to the clean position"}
+2026-12-04 10:46:40.3139 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=bfn1, type=MotorMoveRelFracSeq, arg={"Target":"LiquidHandlerZ", "Args":{"NoLimit":false, "Distance":5.0, "VelFrac":0.01}, "Mode":"Sync", "Desc":"moving the lh head z motor to the rinse position"}
+2026-12-04 10:46:42.1019 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=bfn1, type=MotorMoveAbsFracSeq, arg={"Target":"LiquidHandlerZ", "Args":{"NoLimit":false, "Pos":93.0, "VelFrac":0.01}, "Mode":"Sync", "Desc":"moving the lh head z motor to the clean position"}
+2026-12-04 10:46:43.8817 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=bfn1, type=MotorMoveRelFracSeq, arg={"Target":"LiquidHandlerZ", "Args":{"NoLimit":false, "Distance":5.0, "VelFrac":0.01}, "Mode":"Sync", "Desc":"moving the lh head z motor to the rinse position"}
+2026-12-04 10:46:45.6633 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=bfn1, type=MotorMoveLimitLowSeq, arg={"Target":"LiquidHandlerZ", "Args":{}, "Mode":"Async", "Id":"lhz1", "Desc":"moving the lh head z motor to the lower limit position"}
+2026-12-04 10:46:45.6633 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=bfn1, type=TriActuatorSeq, arg={"Target":"Dispenser1", "State":"Min", "Mode":"Async", "Id":"tad2", "Desc":"moving the Dispenser1 z motor to the min position"}
+2026-12-04 10:46:45.6633 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=bfn1, type=WaitAsynchronousItemsSeq, arg={"Ids":["lhz1","tad2"], "Mode":"Sync", "Desc":"wait for the motors to be completely moved"}
+2026-12-04 10:46:47.2269 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=bfn1, type=PumpStateSeq, arg={"Target":"CleanWaste", "Value":false, "Mode":"Sync", "Desc":"set the waste pump state to inactive"}
+2026-12-04 10:46:47.2269 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=bfn1, type=ValveClearSeq, arg={"Valves":["CleanSourceSwitcher","CleanMainWaste"], "Mode":"Sync", "Desc":"close the main waste and switcher valves"}
+2026-12-04 10:46:47.2269 +07 INFO  [.NET TP Worker] SequenceExecutor | exec WAIT, pid=bfn1, message=4 background items to complete..
+2026-12-04 10:46:47.2269 +07 INFO  [.NET TP Worker] SequenceExecutor | exec COMPLETE, pid=bfn1
+2026-12-04 10:46:47.2269 +07 INFO  [.NET TP Worker] ProtocolExecutor | exec-task COMPLETE, task=Post-Dispense
+2026-12-04 10:46:47.2269 +07 INFO  [.NET TP Worker] ProtocolExecutor | exec-task RUN, task=Breakpoint, args="Formulatrix.RE.Core.ProtocolTask.Secondary.BreakpointTask"
+2026-12-04 10:46:47.2269 +07 INFO  [.NET TP Worker] SubTask | sub-task RUN, desc=Breakpoint
+2026-12-04 10:46:47.2269 +07 INFO  [.NET TP Worker] SequenceExecutor | exec BEGIN, pid=m35r
+2026-12-04 10:46:47.2269 +07 INFO  [.NET TP Worker] SequenceExecutor | exec COMPLETE, pid=m35r
+2026-12-04 10:46:47.2269 +07 INFO  [.NET TP Worker] ProtocolExecutor | exec-task COMPLETE, task=Breakpoint
+2026-12-04 10:46:47.2269 +07 INFO  [.NET TP Worker] ProtocolExecutor | exec-task RUN, task=Delay, args={"Duration":5}
+2026-12-04 10:46:51.7647 +07 INFO  [.NET TP Worker] ProtocolExecutor | exec-task COMPLETE, task=Delay
+2026-12-04 10:46:51.7647 +07 INFO  [.NET TP Worker] ProtocolExecutor | exec-task RUN, task=Breakpoint, args="Formulatrix.RE.Core.ProtocolTask.Secondary.BreakpointTask"
+2026-12-04 10:46:51.7647 +07 INFO  [.NET TP Worker] SubTask | sub-task RUN, desc=Breakpoint
+2026-12-04 10:46:51.7647 +07 INFO  [.NET TP Worker] SequenceExecutor | exec BEGIN, pid=ky2d
+2026-12-04 10:46:51.7647 +07 INFO  [.NET TP Worker] SequenceExecutor | exec COMPLETE, pid=ky2d
+2026-12-04 10:46:51.7647 +07 INFO  [.NET TP Worker] ProtocolExecutor | exec-task COMPLETE, task=Breakpoint
+2026-12-04 10:46:51.7647 +07 INFO  [.NET TP Worker] ProtocolExecutor | exec-task RUN, task=Plate Rocking, args={"Parameter":{"Intensity":"low", "Cycle":2}}
+2026-12-04 10:46:51.7647 +07 INFO  [.NET TP Worker] SubTask | sub-task RUN, desc=rock-prep
+2026-12-04 10:46:51.7647 +07 INFO  [.NET TP Worker] SequenceExecutor | exec BEGIN, pid=4gve
+2026-12-04 10:46:51.7647 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=4gve, type=MotorMoveAbsSeq, arg={"Target":"PlateStageX", "Args":{"NoLimit":false, "Pos":5.0}, "Mode":"Sync"}
+2026-12-04 10:46:52.1840 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=4gve, type=MotorMoveAbsSeq, arg={"Target":"PlateStageY", "Args":{"NoLimit":false, "Pos":-1.0}, "Mode":"Sync"}
+2026-12-04 10:46:52.3849 +07 INFO  [.NET TP Worker] SequenceExecutor | exec COMPLETE, pid=4gve
+2026-12-04 10:46:52.3849 +07 INFO  [.NET TP Worker] SubTask | sub-task RUN, desc=rock_cycle=1/2
+2026-12-04 10:46:52.3849 +07 INFO  [.NET TP Worker] SequenceExecutor | exec BEGIN, pid=ofpy
+2026-12-04 10:46:52.3849 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=ofpy, type=MotorMoveLimitUpSeq, arg={"Target":"PlateStageY", "Args":{"Vel":300.0, "Acc":550.0, "Jrk":2000.0}, "Mode":"Sync", "Desc":"moving the plate stage y motor to upper limit"}
+2026-12-04 10:46:54.1834 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=ofpy, type=MotorMoveLimitLowSeq, arg={"Target":"PlateStageY", "Args":{"Vel":300.0, "Acc":550.0, "Jrk":2000.0}, "Mode":"Sync", "Desc":"moving the plate stage y motor to lower limit"}
+2026-12-04 10:46:55.9640 +07 INFO  [.NET TP Worker] SequenceExecutor | exec COMPLETE, pid=ofpy
+2026-12-04 10:46:55.9640 +07 INFO  [.NET TP Worker] SubTask | sub-task RUN, desc=rock_cycle=2/2
+2026-12-04 10:46:55.9640 +07 INFO  [.NET TP Worker] SequenceExecutor | exec BEGIN, pid=jrdq
+2026-12-04 10:46:55.9640 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=jrdq, type=MotorMoveLimitUpSeq, arg={"Target":"PlateStageY", "Args":{"Vel":300.0, "Acc":550.0, "Jrk":2000.0}, "Mode":"Sync", "Desc":"moving the plate stage y motor to upper limit"}
+2026-12-04 10:46:57.7477 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=jrdq, type=MotorMoveLimitLowSeq, arg={"Target":"PlateStageY", "Args":{"Vel":300.0, "Acc":550.0, "Jrk":2000.0}, "Mode":"Sync", "Desc":"moving the plate stage y motor to lower limit"}
+2026-12-04 10:46:59.5165 +07 INFO  [.NET TP Worker] SequenceExecutor | exec COMPLETE, pid=jrdq
+2026-12-04 10:46:59.5165 +07 INFO  [.NET TP Worker] SubTask | sub-task RUN, desc=rock-post
+2026-12-04 10:46:59.5165 +07 INFO  [.NET TP Worker] SequenceExecutor | exec BEGIN, pid=wddq
+2026-12-04 10:46:59.5165 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=wddq, type=MotorMoveAbsSeq, arg={"Target":"PlateStageX", "Args":{"NoLimit":false, "Pos":5.0}, "Mode":"Sync"}
+2026-12-04 10:46:59.5165 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=wddq, type=MotorMoveAbsSeq, arg={"Target":"PlateStageY", "Args":{"NoLimit":false, "Pos":-1.0}, "Mode":"Sync"}
+2026-12-04 10:46:59.5165 +07 INFO  [.NET TP Worker] SequenceExecutor | exec COMPLETE, pid=wddq
+2026-12-04 10:46:59.5165 +07 INFO  [.NET TP Worker] ProtocolExecutor | exec-task COMPLETE, task=Plate Rocking
+2026-12-04 10:46:59.5165 +07 INFO  [.NET TP Worker] ProtocolExecutor | exec-task RUN, task=Breakpoint, args="Formulatrix.RE.Core.ProtocolTask.Secondary.BreakpointTask"
+2026-12-04 10:46:59.5165 +07 INFO  [.NET TP Worker] SubTask | sub-task RUN, desc=Breakpoint
+2026-12-04 10:46:59.5165 +07 INFO  [.NET TP Worker] SequenceExecutor | exec BEGIN, pid=d4ml
+2026-12-04 10:46:59.5165 +07 INFO  [.NET TP Worker] SequenceExecutor | exec COMPLETE, pid=d4ml
+2026-12-04 10:46:59.5165 +07 INFO  [.NET TP Worker] ProtocolExecutor | exec-task COMPLETE, task=Breakpoint
+2026-12-04 10:46:59.5165 +07 INFO  [.NET TP Worker] ProtocolExecutor | exec-task RUN, task=Lid Release, args="Formulatrix.RE.Core.ProtocolTask.Secondary.LidReleaseTask"
+2026-12-04 10:46:59.5165 +07 INFO  [.NET TP Worker] SequenceExecutor | exec BEGIN, pid=dohd
+2026-12-04 10:46:59.5165 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=dohd, type=MotorMoveAbsSeq, arg={"Target":"PlateStageY", "Args":{"NoLimit":false, "Pos":0.0}, "Mode":"Sync", "Desc":"moving the plate stage y motor to the checking position"}
+2026-12-04 10:46:59.7301 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=dohd, type=MotorMoveAbsSeq, arg={"Target":"PlateStageX", "Args":{"NoLimit":false, "Pos":5.0}, "Mode":"Sync", "Desc":"moving the plate stage x motor to the checking position"}
+2026-12-04 10:46:59.7301 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=dohd, type=SensingAssertSeq, arg={"Target":"PlateSensing", "Expected":true, "Mode":"Sync", "Desc":"check the plate availability"}
+2026-12-04 10:46:59.7301 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=dohd, type=SensingAssertSeq, arg={"Target":"LidSensing", "Expected":true, "Mode":"Sync", "Desc":"check the lid availability"}
+2026-12-04 10:46:59.7301 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=dohd, type=MotorMoveAbsSeq, arg={"Target":"PlateStageY", "Args":{"NoLimit":false, "Pos":-0.96}, "Mode":"Sync", "Desc":"moving the plate stage y motor to the lid return position"}
+2026-12-04 10:46:59.9476 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=dohd, type=MotorMoveAbsSeq, arg={"Target":"PlateStageX", "Args":{"NoLimit":false, "Pos":-1.46}, "Mode":"Sync", "Desc":"moving the plate stage x motor to the lid return position"}
+2026-12-04 10:47:00.2777 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=dohd, type=MotorMoveAbsSeq, arg={"Target":"DelidderZ", "Args":{"NoLimit":false, "Pos":44.6}, "Mode":"Sync", "Desc":"moving the delidder z motor to the lid return position"}
+2026-12-04 10:47:01.1657 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=dohd, type=GripperOpenSeq, arg={"Mode":"Sync", "Desc":"open the delidder gripper"}
+2026-12-04 10:47:01.1657 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=dohd, type=MotorMoveLimitLowSeq, arg={"Target":"DelidderZ", "Args":{}, "Mode":"Sync", "Desc":"moving the delidder z motor to the lower limit position"}
+2026-12-04 10:47:02.0529 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=dohd, type=GripperCloseSeq, arg={"Mode":"Sync", "Desc":"close the delidder gripper"}
+2026-12-04 10:47:02.0529 +07 INFO  [.NET TP Worker] SequenceExecutor | exec COMPLETE, pid=dohd
+2026-12-04 10:47:02.0529 +07 INFO  [.NET TP Worker] ProtocolExecutor | exec-task COMPLETE, task=Lid Release
+2026-12-04 10:47:02.0529 +07 INFO  [.NET TP Worker] ProtocolExecutor | exec-task RUN, task=Breakpoint, args="Formulatrix.RE.Core.ProtocolTask.Secondary.BreakpointTask"
+2026-12-04 10:47:02.0529 +07 INFO  [.NET TP Worker] SubTask | sub-task RUN, desc=Breakpoint
+2026-12-04 10:47:02.0529 +07 INFO  [.NET TP Worker] SequenceExecutor | exec BEGIN, pid=3aia
+2026-12-04 10:47:02.0529 +07 INFO  [.NET TP Worker] SequenceExecutor | exec COMPLETE, pid=3aia
+2026-12-04 10:47:02.0529 +07 INFO  [.NET TP Worker] ProtocolExecutor | exec-task COMPLETE, task=Breakpoint
+2026-12-04 10:47:02.0529 +07 INFO  [.NET TP Worker] ProtocolExecutor | exec-task RUN, task=Plate Handover, args="Formulatrix.RE.Core.ProtocolTask.Secondary.PlateHandoverTask"
+2026-12-04 10:47:02.0529 +07 INFO  [.NET TP Worker] SequenceExecutor | exec BEGIN, pid=tbrz
+2026-12-04 10:47:02.0529 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=tbrz, type=MotorMoveAbsSeq, arg={"Target":"PlateStageX", "Args":{"NoLimit":false, "Pos":-1.5}, "Mode":"Sync", "Desc":"moving the plate stage x motor to the hand over position"}
+2026-12-04 10:47:02.1627 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=tbrz, type=MotorMoveAbsSeq, arg={"Target":"PlateStageY", "Args":{"NoLimit":false, "Pos":0.0}, "Mode":"Sync", "Desc":"moving the plate stage y motor to the hand over position"}
+2026-12-04 10:47:02.3643 +07 INFO  [.NET TP Worker] SequenceExecutor | exec COMPLETE, pid=tbrz
+2026-12-04 10:47:02.3643 +07 INFO  [.NET TP Worker] ProtocolExecutor | exec-task COMPLETE, task=Plate Handover
+2026-12-04 10:47:02.3643 +07 INFO  [.NET TP Worker] ProtocolExecutor | exec-task RUN, task=Breakpoint, args="Formulatrix.RE.Core.ProtocolTask.Secondary.BreakpointTask"
+2026-12-04 10:47:02.3643 +07 INFO  [.NET TP Worker] SubTask | sub-task RUN, desc=Breakpoint
+2026-12-04 10:47:02.3643 +07 INFO  [.NET TP Worker] SequenceExecutor | exec BEGIN, pid=dshd
+2026-12-04 10:47:02.3643 +07 INFO  [.NET TP Worker] SequenceExecutor | exec COMPLETE, pid=dshd
+2026-12-04 10:47:02.3643 +07 INFO  [.NET TP Worker] ProtocolExecutor | exec-task COMPLETE, task=Breakpoint
+2026-12-04 10:47:02.3643 +07 INFO  [.NET TP Worker] ProtocolExecutor | exec-task RUN, task=Nozzles Cleaning, args={"Parameter":{"Targets":"SingleAspirator, Dispenser1, Dispenser2", "Steps":["Source1","Source2"], "RinseCycle":2}}
+2026-12-04 10:47:02.3643 +07 INFO  [.NET TP Worker] SubTask | sub-task RUN, desc=clean-prep
+2026-12-04 10:47:02.3643 +07 INFO  [.NET TP Worker] SequenceExecutor | exec BEGIN, pid=b0bc
+2026-12-04 10:47:02.3643 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=b0bc, type=MotorMoveAbsSeq, arg={"Target":"PlateStageX", "Args":{"NoLimit":false, "Pos":-1.5}, "Mode":"Sync", "Desc":"moving the plate stage x motor to the hand over position"}
+2026-12-04 10:47:02.3643 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=b0bc, type=MotorMoveAbsSeq, arg={"Target":"PlateStageY", "Args":{"NoLimit":false, "Pos":0.0}, "Mode":"Sync", "Desc":"moving the plate stage y motor to the hand over position"}
+2026-12-04 10:47:02.3643 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=b0bc, type=ValveSetSeq, arg={"Valves":["CleanMainWaste"], "Mode":"Sync", "Desc":"open the waste valve"}
+2026-12-04 10:47:02.3643 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=b0bc, type=PumpTargetSeq, arg={"Target":"CleanWaste", "Value":80.0, "Mode":"Sync", "Desc":"set the waste pump target to 80%"}
+2026-12-04 10:47:02.3643 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=b0bc, type=PumpStateSeq, arg={"Target":"CleanWaste", "Value":true, "Mode":"Sync", "Desc":"set the waste pump to active"}
+2026-12-04 10:47:02.3643 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=b0bc, type=TriActuatorSeq, arg={"Target":"Aspirator", "State":"Max", "Mode":"Async", "Id":"tac1", "Desc":"moving the single aspirator motor to the Max position"}
+2026-12-04 10:47:02.3643 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=b0bc, type=TriActuatorSeq, arg={"Target":"Dispenser1", "State":"Max", "Mode":"Async", "Id":"tac2", "Desc":"moving the dispenser1 motor to the Max position"}
+2026-12-04 10:47:02.3643 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=b0bc, type=TriActuatorSeq, arg={"Target":"Dispenser2", "State":"Max", "Mode":"Async", "Id":"tac3", "Desc":"moving the dispenser2 motor to the Max position"}
+2026-12-04 10:47:02.3643 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=b0bc, type=TriActuatorSeq, arg={"Target":"Dispenser3", "State":"Min", "Mode":"Async", "Id":"tac4", "Desc":"moving the dispenser3 motor to the Min position"}
+2026-12-04 10:47:02.3643 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=b0bc, type=TriActuatorSeq, arg={"Target":"Dispenser4", "State":"Min", "Mode":"Async", "Id":"tac5", "Desc":"moving the dispenser4 motor to the Min position"}
+2026-12-04 10:47:02.3643 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=b0bc, type=TriActuatorSeq, arg={"Target":"Dispenser5", "State":"Min", "Mode":"Async", "Id":"tac6", "Desc":"moving the dispenser5 motor to the Min position"}
+2026-12-04 10:47:02.3643 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=b0bc, type=TriActuatorSeq, arg={"Target":"Dispenser6", "State":"Min", "Mode":"Async", "Id":"tac7", "Desc":"moving the dispenser6 motor to the Min position"}
+2026-12-04 10:47:02.3643 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=b0bc, type=MotorMoveAbsSeq, arg={"Target":"LiquidHandlerZ", "Args":{"NoLimit":false, "Pos":93.0}, "Mode":"Async", "Id":"mma8", "Desc":"moving the LH Head z motor to the clean position"}
+2026-12-04 10:47:02.3643 +07 INFO  [.NET TP Worker] SequenceExecutor | exec GROUP BEGIN, pid=b0bc/dtc
+2026-12-04 10:47:02.3643 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=b0bc/dtc, type=MotorMoveAbsFracSeq, arg={"Target":"TroughProbeR", "Args":{"NoLimit":false, "Pos":3.7, "VelFrac":0.2, "AccFrac":0.5}, "Mode":"Sync", "Desc":"moving the trough probe r motor to the clean position"}
+2026-12-04 10:47:02.3643 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=b0bc, type=WaitAsynchronousItemsSeq, arg={"Ids":["tac1","tac2","tac3","tac4","tac5","tac6","tac7","mma8","dtc"], "Mode":"Sync", "Desc":"waiting for the asynchronous sequence items"}
+2026-12-04 10:47:02.3643 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=b0bc/dtc, type=MotorMoveAbsSeq, arg={"Target":"TroughProbeZ", "Args":{"NoLimit":false, "Pos":56.0}, "Mode":"Sync", "Desc":"moving the trough probe z motor to the clean position"}
+2026-12-04 10:47:03.4325 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=b0bc/dtc, type=PeristalticHomeSeq, arg={"Target":"Dispenser1", "Backward":false, "Mode":"Sync", "Desc":"homing the dispenser1 peristaltic pump"}
+2026-12-04 10:47:04.0662 +07 INFO  [.NET TP Worker] SequenceExecutor | exec GROUP END, pid=b0bc/dtc
+2026-12-04 10:47:04.0662 +07 INFO  [.NET TP Worker] SequenceExecutor | exec WAIT, pid=b0bc, message=9 background items to complete..
+2026-12-04 10:47:04.0662 +07 INFO  [.NET TP Worker] SequenceExecutor | exec COMPLETE, pid=b0bc
+2026-12-04 10:47:04.0662 +07 INFO  [.NET TP Worker] SubTask | sub-task RUN, desc=clean_src=source1-step=1/2
+2026-12-04 10:47:04.0662 +07 INFO  [.NET TP Worker] SequenceExecutor | exec BEGIN, pid=fv1k
+2026-12-04 10:47:04.0662 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=fv1k, type=CleanValveSourceSetSeq, arg={"Source":"Source1", "Mode":"Sync", "Desc":"switch the cleaning source valve"}
+2026-12-04 10:47:04.0662 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=fv1k, type=CleanValveSetSeq, arg={"Valves":["Asp1Clean","Dsp1Clean","PrbClean","Dsp2Clean"], "Mode":"Sync", "Desc":"open the specified clean station valves"}
+2026-12-04 10:47:04.0662 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=fv1k, type=ValveSetSeq, arg={"Valves":["CleanProbeWaste"], "Mode":"Sync", "Desc":"open the probe waste valve"}
+2026-12-04 10:47:04.0662 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=fv1k, type=PumpTargetSeq, arg={"Target":"CleanSource1", "Value":15.0, "Mode":"Sync", "Desc":"set the cleaning pump target to 15%"}
+2026-12-04 10:47:04.0662 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=fv1k, type=PumpStateSeq, arg={"Target":"CleanSource1", "Value":true, "Mode":"Sync", "Desc":"set the cleaning pump state to active"}
+2026-12-04 10:47:04.0662 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=fv1k, type=NoOperationSeq, arg={"DurationMs":5000, "Mode":"Sync", "Desc":"no operation for 5000ms"}
+2026-12-04 10:47:09.0801 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=fv1k, type=AspValveSetSeq, arg={"Valves":["Valve1"], "Mode":"Sync", "Desc":"open the specified aspirator valves"}
+2026-12-04 10:47:09.0811 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=fv1k, type=PumpTargetSeq, arg={"Target":"Aspirator", "Value":80.0, "Mode":"Sync", "Desc":"set the aspirator pump target to 80%"}
+2026-12-04 10:47:09.0811 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=fv1k, type=PumpStateSeq, arg={"Target":"Aspirator", "Value":true, "Mode":"Sync", "Desc":"set the aspirator pump state to active"}
+2026-12-04 10:47:09.0811 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=fv1k, type=NoOperationSeq, arg={"DurationMs":5000, "Mode":"Async", "Id":"cad1", "Desc":"no operation for 5000ms"}
+2026-12-04 10:47:09.0811 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=fv1k, type=PeristalticSeq, arg={"Target":"Dispenser1", "Args":{"Activate":true, "Direction":"Clockwise"}, "Mode":"Sync", "Desc":"start the continuous pump for dispenser1 peristaltic pump"}
+2026-12-04 10:47:09.6971 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=fv1k, type=NoOperationSeq, arg={"DurationMs":5000, "Mode":"Async", "Id":"cdd2", "Desc":"no operation for 5000ms"}
+2026-12-04 10:47:09.6971 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=fv1k, type=WaitAsynchronousItemsSeq, arg={"Ids":["cad1","cdd2"], "Mode":"Sync", "Desc":"waiting for the asynchronous cleaning durations"}
+2026-12-04 10:47:14.6982 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=fv1k, type=PumpStateSeq, arg={"Target":"CleanSource1", "Value":false, "Mode":"Sync", "Desc":"set the cleaning pump state to inactive"}
+2026-12-04 10:47:14.6982 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=fv1k, type=CleanValveClearSeq, arg={"Valves":["Asp1Clean","Dsp1Clean","PrbClean","Dsp2Clean"], "Mode":"Sync", "Desc":"close the specified clean station valves"}
+2026-12-04 10:47:14.6982 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=fv1k, type=PeristalticSeq, arg={"Target":"Dispenser1", "Args":{"Activate":false, "Direction":"Clockwise"}, "Mode":"Sync", "Desc":"stop the continuous pump for dispenser1 peristaltic pump"}
+2026-12-04 10:47:15.3119 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=fv1k, type=NoOperationSeq, arg={"DurationMs":10000, "Mode":"Sync", "Desc":"no operation for 10000ms"}
+2026-12-04 10:47:25.3118 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=fv1k, type=PumpStateSeq, arg={"Target":"Aspirator", "Value":false, "Mode":"Sync", "Desc":"set the aspirator pump state to inactive"}
+2026-12-04 10:47:25.3118 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=fv1k, type=AspValveClearSeq, arg={"Valves":["Valve1"], "Mode":"Sync", "Desc":"close the specified aspirator valves"}
+2026-12-04 10:47:25.3118 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=fv1k, type=ValveClearSeq, arg={"Valves":["CleanProbeWaste"], "Mode":"Sync", "Desc":"close the probe waste valve"}
+2026-12-04 10:47:25.3118 +07 INFO  [.NET TP Worker] SequenceExecutor | exec WAIT, pid=fv1k, message=2 background items to complete..
+2026-12-04 10:47:25.3118 +07 INFO  [.NET TP Worker] SequenceExecutor | exec COMPLETE, pid=fv1k
+2026-12-04 10:47:25.3118 +07 INFO  [.NET TP Worker] SubTask | sub-task RUN, desc=clean_src=source2-step=2/2
+2026-12-04 10:47:25.3118 +07 INFO  [.NET TP Worker] SequenceExecutor | exec BEGIN, pid=pegc
+2026-12-04 10:47:25.3118 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=pegc, type=CleanValveSourceSetSeq, arg={"Source":"Source2", "Mode":"Sync", "Desc":"switch the cleaning source valve"}
+2026-12-04 10:47:25.3118 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=pegc, type=CleanValveSetSeq, arg={"Valves":["Asp1Clean","Dsp1Clean","PrbClean","Dsp2Clean"], "Mode":"Sync", "Desc":"open the specified clean station valves"}
+2026-12-04 10:47:25.3118 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=pegc, type=ValveSetSeq, arg={"Valves":["CleanProbeWaste"], "Mode":"Sync", "Desc":"open the probe waste valve"}
+2026-12-04 10:47:25.3118 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=pegc, type=PumpTargetSeq, arg={"Target":"CleanSource2", "Value":15.0, "Mode":"Sync", "Desc":"set the cleaning pump target to 15%"}
+2026-12-04 10:47:25.3118 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=pegc, type=PumpStateSeq, arg={"Target":"CleanSource2", "Value":true, "Mode":"Sync", "Desc":"set the cleaning pump state to active"}
+2026-12-04 10:47:25.3118 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=pegc, type=NoOperationSeq, arg={"DurationMs":5000, "Mode":"Sync", "Desc":"no operation for 5000ms"}
+2026-12-04 10:47:30.3285 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=pegc, type=AspValveSetSeq, arg={"Valves":["Valve1"], "Mode":"Sync", "Desc":"open the specified aspirator valves"}
+2026-12-04 10:47:30.3285 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=pegc, type=PumpTargetSeq, arg={"Target":"Aspirator", "Value":80.0, "Mode":"Sync", "Desc":"set the aspirator pump target to 80%"}
+2026-12-04 10:47:30.3285 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=pegc, type=PumpStateSeq, arg={"Target":"Aspirator", "Value":true, "Mode":"Sync", "Desc":"set the aspirator pump state to active"}
+2026-12-04 10:47:30.3285 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=pegc, type=NoOperationSeq, arg={"DurationMs":5000, "Mode":"Async", "Id":"cad1", "Desc":"no operation for 5000ms"}
+2026-12-04 10:47:30.3285 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=pegc, type=PeristalticSeq, arg={"Target":"Dispenser1", "Args":{"Activate":true, "Direction":"Clockwise"}, "Mode":"Sync", "Desc":"start the continuous pump for dispenser1 peristaltic pump"}
+2026-12-04 10:47:30.9448 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=pegc, type=NoOperationSeq, arg={"DurationMs":5000, "Mode":"Async", "Id":"cdd2", "Desc":"no operation for 5000ms"}
+2026-12-04 10:47:30.9448 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=pegc, type=WaitAsynchronousItemsSeq, arg={"Ids":["cad1","cdd2"], "Mode":"Sync", "Desc":"waiting for the asynchronous cleaning durations"}
+2026-12-04 10:47:35.9463 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=pegc, type=PumpStateSeq, arg={"Target":"CleanSource2", "Value":false, "Mode":"Sync", "Desc":"set the cleaning pump state to inactive"}
+2026-12-04 10:47:35.9463 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=pegc, type=CleanValveClearSeq, arg={"Valves":["Asp1Clean","Dsp1Clean","PrbClean","Dsp2Clean"], "Mode":"Sync", "Desc":"close the specified clean station valves"}
+2026-12-04 10:47:35.9463 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=pegc, type=PeristalticSeq, arg={"Target":"Dispenser1", "Args":{"Activate":false, "Direction":"Clockwise"}, "Mode":"Sync", "Desc":"stop the continuous pump for dispenser1 peristaltic pump"}
+2026-12-04 10:47:36.5467 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=pegc, type=NoOperationSeq, arg={"DurationMs":10000, "Mode":"Sync", "Desc":"no operation for 10000ms"}
+2026-12-04 10:47:46.5585 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=pegc, type=PumpStateSeq, arg={"Target":"Aspirator", "Value":false, "Mode":"Sync", "Desc":"set the aspirator pump state to inactive"}
+2026-12-04 10:47:46.5585 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=pegc, type=AspValveClearSeq, arg={"Valves":["Valve1"], "Mode":"Sync", "Desc":"close the specified aspirator valves"}
+2026-12-04 10:47:46.5585 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=pegc, type=ValveClearSeq, arg={"Valves":["CleanProbeWaste"], "Mode":"Sync", "Desc":"close the probe waste valve"}
+2026-12-04 10:47:46.5585 +07 INFO  [.NET TP Worker] SequenceExecutor | exec WAIT, pid=pegc, message=2 background items to complete..
+2026-12-04 10:47:46.5585 +07 INFO  [.NET TP Worker] SequenceExecutor | exec COMPLETE, pid=pegc
+2026-12-04 10:47:46.5585 +07 INFO  [.NET TP Worker] SubTask | sub-task RUN, desc=clean-post
+2026-12-04 10:47:46.5585 +07 INFO  [.NET TP Worker] SequenceExecutor | exec BEGIN, pid=hcl1
+2026-12-04 10:47:46.5585 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=hcl1, type=PeristalticRelSeq, arg={"Target":"Dispenser1", "Args":{"Distance":7000.0, "Vel":600.0, "Acc":1000.0}, "Mode":"Sync", "Desc":"start peristaltic pump of primary dispenser (purging)"}
+2026-12-04 10:47:58.8875 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=hcl1, type=MotorMoveRelFracSeq, arg={"Target":"LiquidHandlerZ", "Args":{"NoLimit":false, "Distance":-5.0, "VelFrac":0.01}, "Mode":"Sync", "Desc":"moving the dispenser z motor to the rinse position"}
+2026-12-04 10:48:00.6578 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=hcl1, type=MotorMoveRelFracSeq, arg={"Target":"LiquidHandlerZ", "Args":{"NoLimit":false, "Distance":5.0, "VelFrac":0.01}, "Mode":"Sync", "Desc":"moving the dispenser z motor back from the rinse position"}
+2026-12-04 10:48:02.3753 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=hcl1, type=MotorMoveRelFracSeq, arg={"Target":"LiquidHandlerZ", "Args":{"NoLimit":false, "Distance":-5.0, "VelFrac":0.01}, "Mode":"Sync", "Desc":"moving the dispenser z motor to the rinse position"}
+2026-12-04 10:48:04.1210 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=hcl1, type=PumpStateSeq, arg={"Target":"CleanWaste", "Value":false, "Mode":"Sync", "Desc":"set the waste pump to inactive"}
+2026-12-04 10:48:04.1210 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=hcl1, type=ValveClearSeq, arg={"Valves":["CleanSourceSwitcher","CleanMainWaste"], "Mode":"Sync", "Desc":"close the main waste and switcher valves"}
+2026-12-04 10:48:04.1210 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=hcl1, type=MotorMoveLimitLowSeq, arg={"Target":"TroughProbeZ", "Args":{}, "Mode":"Async", "Id":"trl0", "Desc":"moving the probe z motor to the lower limit position"}
+2026-12-04 10:48:04.1210 +07 INFO  [.NET TP Worker] SequenceExecutor | exec GROUP BEGIN, pid=hcl1/dtc
+2026-12-04 10:48:04.1210 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=hcl1/dtc, type=PeristalticHomeSeq, arg={"Target":"Dispenser1", "Backward":false, "Mode":"Sync", "Desc":"homing dispenser1 peristaltic pump"}
+2026-12-04 10:48:04.1210 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=hcl1, type=MotorMoveLimitLowSeq, arg={"Target":"LiquidHandlerZ", "Args":{}, "Mode":"Async", "Id":"clf1", "Desc":"moving the probe z motor to the lower limit position"}
+2026-12-04 10:48:04.1210 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=hcl1, type=TriActuatorSeq, arg={"Target":"Aspirator", "State":"Mid", "Mode":"Async", "Id":"clf2", "Desc":"moving the single aspirator motor to the mid position"}
+2026-12-04 10:48:04.1210 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=hcl1, type=TriActuatorSeq, arg={"Target":"Dispenser1", "State":"Min", "Mode":"Async", "Id":"clf3", "Desc":"moving the dispenser1 motor to the min position"}
+2026-12-04 10:48:04.1210 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=hcl1, type=TriActuatorSeq, arg={"Target":"Dispenser2", "State":"Min", "Mode":"Async", "Id":"clf4", "Desc":"moving the dispenser2 motor to the min position"}
+2026-12-04 10:48:04.1210 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=hcl1, type=TriActuatorSeq, arg={"Target":"Dispenser3", "State":"Min", "Mode":"Async", "Id":"clf5", "Desc":"moving the dispenser3 motor to the min position"}
+2026-12-04 10:48:04.1210 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=hcl1, type=TriActuatorSeq, arg={"Target":"Dispenser4", "State":"Min", "Mode":"Async", "Id":"clf6", "Desc":"moving the dispenser4 motor to the min position"}
+2026-12-04 10:48:04.1210 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=hcl1, type=TriActuatorSeq, arg={"Target":"Dispenser5", "State":"Min", "Mode":"Async", "Id":"clf7", "Desc":"moving the dispenser5 motor to the min position"}
+2026-12-04 10:48:04.1210 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=hcl1, type=TriActuatorSeq, arg={"Target":"Dispenser6", "State":"Min", "Mode":"Async", "Id":"clf8", "Desc":"moving the dispenser6 motor to the min position"}
+2026-12-04 10:48:04.1210 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=hcl1, type=WaitAsynchronousItemsSeq, arg={"Ids":["trl0","dtc","clf1","clf2","clf3","clf4","clf5","clf6","clf7","clf8"], "Mode":"Sync", "Desc":"waiting for the asynchronous sequence items"}
+2026-12-04 10:48:05.6765 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=hcl1/dtc, type=PeristalticAbsSeq, arg={"Target":"Dispenser1", "Args":{"Step":10.0}, "Mode":"Sync", "Desc":"reset the position for dispenser1 peristaltic pump"}
+2026-12-04 10:48:05.8926 +07 INFO  [.NET TP Worker] SequenceExecutor | exec GROUP END, pid=hcl1/dtc
+2026-12-04 10:48:05.8926 +07 INFO  [.NET TP Worker] SequenceExecutor | exec WAIT, pid=hcl1, message=10 background items to complete..
+2026-12-04 10:48:05.8926 +07 INFO  [.NET TP Worker] SequenceExecutor | exec COMPLETE, pid=hcl1
+2026-12-04 10:48:05.8926 +07 INFO  [.NET TP Worker] ProtocolExecutor | exec-task COMPLETE, task=Nozzles Cleaning
+2026-12-04 10:48:05.8938 +07 INFO  [.NET TP Worker] ProtocolExecutor | exec-task RUN, task=Breakpoint, args="Formulatrix.RE.Core.ProtocolTask.Secondary.BreakpointTask"
+2026-12-04 10:48:05.8938 +07 INFO  [.NET TP Worker] SubTask | sub-task RUN, desc=Breakpoint
+2026-12-04 10:48:05.8938 +07 INFO  [.NET TP Worker] SequenceExecutor | exec BEGIN, pid=sehn
+2026-12-04 10:48:05.8938 +07 INFO  [.NET TP Worker] SequenceExecutor | exec COMPLETE, pid=sehn
+2026-12-04 10:48:05.8938 +07 INFO  [.NET TP Worker] ProtocolExecutor | exec-task COMPLETE, task=Breakpoint
+2026-12-04 10:48:05.8938 +07 INFO  [.NET TP Worker] ProtocolExecutor | exec-task RUN, task=Protocol Finalization, args={"IsLatched":false}
+2026-12-04 10:48:05.8938 +07 INFO  [.NET TP Worker] SequenceExecutor | exec BEGIN, pid=uwxh
+2026-12-04 10:48:05.8938 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=uwxh, type=MotorMoveAbsSeq, arg={"Target":"PlateStageX", "Args":{"NoLimit":false, "Pos":-1.5}, "Mode":"Sync", "Desc":"moving the plate stage x motor to the hand over position"}
+2026-12-04 10:48:05.8938 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=uwxh, type=MotorMoveAbsSeq, arg={"Target":"PlateStageY", "Args":{"NoLimit":false, "Pos":0.0}, "Mode":"Sync", "Desc":"moving the plate stage y motor to the hand over position"}
+2026-12-04 10:48:05.8938 +07 INFO  [.NET TP Worker] SequenceExecutor | exec ITEM, pid=uwxh, type=LedSetRainbowSeq, arg={"Mode":"Sync", "Desc":"indicate the protocol is recovered"}
+2026-12-04 10:48:05.8938 +07 INFO  [.NET TP Worker] SequenceExecutor | exec COMPLETE, pid=uwxh
+2026-12-04 10:48:05.8938 +07 INFO  [.NET TP Worker] ProtocolExecutor | exec-task COMPLETE, task=Protocol Finalization
+2026-12-04 10:48:05.8938 +07 INFO  [.NET TP Worker] ProtocolExecutor | exec END, name=Sample Protocol
+2026-12-04 10:48:05.8938 +07 INFO  [.NET TP Worker] TicketingAgent | run COMPLETE, ticket={"Unique":"01M8ZJFR0PCSG4ZNH630KQPK2Y", "ProtocolId":"01KB4F7TWHVW26M1830TBZ2GVM", "ProtocolName":"Sample Protocol", "Reusable":false}
