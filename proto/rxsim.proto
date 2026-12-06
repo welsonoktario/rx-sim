@@ -3,14 +3,23 @@ package rxsim;
 option csharp_namespace = "RE.Host.Grpc";
 
 service RxSim {
-  rpc Home(MotorRef) returns (MoveReply);      // answers when homing is done
-  rpc Move(MoveRequest) returns (MoveReply);   // answers when the move is done
+  rpc Home(MotorRef) returns (MoveReply);              // answers when homing is done
+  rpc Move(MoveRequest) returns (MoveReply);           // answers when the move is done
+  rpc Spin(SpinRequest) returns (MoveReply);           // continuous spin until Stop or cancel
   rpc Stop(MotorRef) returns (Empty);
   rpc GetStatus(MotorRef) returns (MotorStatus);
+  rpc ReportEvent(DeviceEventRequest) returns (Empty); // non-blocking device/task visual telemetry
 }
 message MotorRef    { string device = 1; }
 message MoveRequest { string device = 1; double position = 2; double velocity = 3;
                       double acceleration = 4; double jerk = 5; bool use_limit = 6; }
+message SpinRequest { string device = 1; double velocity = 2; bool forward = 3; }
 message MoveReply   { bool ok = 1; string error = 2; }
 message MotorStatus { double position = 1; bool moving = 2; bool homing = 3; bool homed = 4; }
+message DeviceEventRequest {
+  string kind = 1;            // led | gripper | pump | pump-target | peristaltic | valve | clean-source | stirrer | task
+  string target = 2;
+  string value = 3;
+  bool active = 4;
+}
 message Empty {}

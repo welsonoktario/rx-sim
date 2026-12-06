@@ -15,6 +15,7 @@
 
   <ItemGroup>
     <Content Include="..\..\machine\cuscus.json" Link="machine\cuscus.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\protocols\*.log" Link="protocols\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>
