@@ -22,6 +22,7 @@ This file holds what every plan shares. The work itself is split into small plan
 | 12 | [Rough shapes from the renders](12-rough-shapes.md) | 04, 11 | The 3D view matches the product renders, roughly |
 | 13 | [Libraries instead of hand-written plumbing](13-ui-libraries.md) | 11 | zustand, TanStack Query and es-toolkit in the UI; NUnit's own waiting in the server tests |
 | 14 | [Redesign: the instrument look](14-redesign.md) | 11, 12, 13 | The page looks like the RX instrument; motors grouped, picked in 3D, Stop all on Esc |
+| 15 | [Protocol execution, video-player UI & dry-run](15-protocol-execution-and-video-player.md) | 10, 14 | Full protocol replay & video-player bar, real plates/nozzles, enclosure toggle, and dry-run timeline API ([walkthrough](15-handover-walkthrough.md)) |
 
 - **Side by side:** 01 and 02 can be built in parallel, and so can 03 and 05. Everything else goes in order.
 - **Stage 1:** plans 01–10 together are the foundation. Later stages are listed at the bottom.
