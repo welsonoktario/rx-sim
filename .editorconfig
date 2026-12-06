@@ -19,6 +19,8 @@ indent_size = 2
 # noinspection EditorConfigKeyCorrectness
 # C# files
 [*.cs]
+indent_size = 4
+tab_width = 4
 
 #### Core EditorConfig Options ####
 
