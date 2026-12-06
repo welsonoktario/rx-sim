@@ -223,17 +223,20 @@ export function matchPlatePreset(labwareName: string | null | undefined): PlateP
 
 /**
  * Convert plate row/col index to local (x, y) coordinates centered on the plate footprint.
- * Matches re-control plate.ref.json: row 0 (A) is toward +X (closer to hand origin), col 0 (1) is toward -Y.
+ * Matches re-control RobotCoordinateTransformerV2 & plate.ref.json:
+ * - Row 0 (A) is toward +X (back edge), increasing rows go toward -X (front).
+ * - Col 0 (1) is toward +Y (right edge, closer to LH head), increasing cols go toward -Y (left)
+ *   so moving PlateStageY in +Y brings higher columns under the fixed LH nozzles.
  */
 export function wellCenter(preset: PlatePreset, row: number, col: number): [number, number] {
   const x = preset.width / 2 - (preset.rowOffset + row * preset.rowPitch)
-  const y = -preset.length / 2 + (preset.colOffset + col * preset.colPitch)
+  const y = preset.length / 2 - (preset.colOffset + col * preset.colPitch)
   return [x, y]
 }
 
 export function basalPortCenter(preset: PlatePreset, row: number, col: number): [number, number] {
   const basal = preset.basal!
   const x = preset.width / 2 - (basal.rowOffset + row * preset.rowPitch)
-  const y = -preset.length / 2 + (basal.colOffset + col * preset.colPitch)
+  const y = preset.length / 2 - (basal.colOffset + col * preset.colPitch)
   return [x, y]
 }

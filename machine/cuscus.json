@@ -280,32 +280,32 @@
     {
       "id": "liquid-handler.gantry",
       "parent": "frame",
-      "at": [-17, 28, 52],
+      "at": [-17, 89.13, 52],
       "visual": {
         "box": [65, 276, 158],
         "color": "#c3c9cf"
       },
-      "source": "renders RX Top-View.416.png and RX Side View.418.png, measured; replace from CAD"
+      "source": "aligned with liquid-handler.head (Y=89.13) on tower.front; replace from CAD"
     },
     {
       "id": "liquid-handler.cleaning-station",
       "parent": "frame",
-      "at": [-129, 27, -135],
+      "at": [-108.74, 89.13, -135],
       "visual": {
         "box": [100, 170, 8],
         "color": "#4f9d8f"
       },
-      "source": "renders RX Side View.418.png, measured (channel floor height; x, y kept from v0); replace from CAD"
+      "source": "aligned under liquid-handler nozzles via re-control RobotCoordinateTransformerV2 (X=-108.74, Y=89.13); replace from CAD"
     },
     {
       "id": "plate-stage.rail",
       "parent": "frame",
-      "at": [-127.74, 0, -142],
+      "at": [-118, 0, -142],
       "visual": {
-        "box": [110, 340, 8],
+        "box": [110, 400, 8],
         "color": "#5b6770"
       },
-      "source": "user sketch; replace from CAD"
+      "source": "widened to cover full Y=-1..270 and X=-5..24 plate travel; replace from CAD"
     },
     {
       "id": "plate-stage.hand-x",
@@ -451,9 +451,9 @@
     {
       "id": "liquid-handler.main-head-z",
       "parent": "frame",
-      "at": [-97.46, -49.75, -14.3],
+      "at": [-77.24, 12.63, -27.5],
       "visual": {},
-      "source": "v0, derived; replace from CAD",
+      "source": "derived from re-control RobotCoordinateTransformerV2, robot-hand-auto.calib.json (X=19, Y=252.25) and nozzle.ref.json; replace from CAD",
       "axis": {
         "device": "liquid-handler.main-head-z",
         "type": "slide",

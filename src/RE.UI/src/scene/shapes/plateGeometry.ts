@@ -7,16 +7,16 @@ const FLANGE_OVERHANG = 1.0
 const WALL_THICKNESS = 1.6
 
 /**
- * ANSI/SBS rectangular footprint with chamfered A1 corner at (+width/2, -length/2).
+ * ANSI/SBS rectangular footprint with chamfered A1 corner at (+width/2, +length/2).
  */
 export function createSbsFootprint(width: number, length: number, chamfer = A1_CHAMFER): Shape {
   const hw = width / 2
   const hl = length / 2
   const shape = new Shape()
   shape.moveTo(-hw, -hl)
-  shape.lineTo(hw - chamfer, -hl)
-  shape.lineTo(hw, -hl + chamfer)
-  shape.lineTo(hw, hl)
+  shape.lineTo(hw, -hl)
+  shape.lineTo(hw, hl - chamfer)
+  shape.lineTo(hw - chamfer, hl)
   shape.lineTo(-hw, hl)
   shape.closePath()
   return shape

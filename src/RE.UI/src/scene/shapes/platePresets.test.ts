@@ -34,12 +34,14 @@ describe('platePresets', () => {
     expect(matchPlatePreset(null)).toBeNull()
   })
 
-  it('aligns 96-well A1 center with re-control plate.ref.json offsets', () => {
+  it('aligns 96-well A1 center with re-control RobotCoordinateTransformerV2 offsets', () => {
     const p96 = getPlatePreset('96-well')
     const [x, y] = wellCenter(p96, 0, 0)
-    // In plate-carrier local frame (-42.74, +63.88), A1 is at (-11.24, +14.38) in hand frame
-    expect(-42.74 + x).toBeCloseTo(-11.24, 2)
-    expect(63.88 + y).toBeCloseTo(14.38, 2)
+    // At PlateStageX=19.0, PlateStageY=153.61 (96-well A1 aspirate):
+    // hand origin = (-66.0, -46.39), carrier center = (-108.74, +17.49)
+    // A1 lands directly under aspirator-head-z Row A at (-77.24, +66.99)
+    expect(-108.74 + x).toBeCloseTo(-77.24, 2)
+    expect(17.49 + y).toBeCloseTo(66.99, 2)
   })
 
   it('places HTS Transwell basal access port offset from apical well center', () => {
@@ -47,7 +49,7 @@ describe('platePresets', () => {
     const [ax, ay] = wellCenter(tw, 0, 0)
     const [bx, by] = basalPortCenter(tw, 0, 0)
     expect(bx - ax).toBeCloseTo(3.217, 2)
-    expect(by - ay).toBeCloseTo(3.319, 2)
+    expect(ay - by).toBeCloseTo(3.319, 2)
   })
 
   it('builds valid procedural geometries for every plate preset and skirted lid', () => {

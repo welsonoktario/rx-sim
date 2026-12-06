@@ -53,8 +53,7 @@ public class GrpcTests
     {
         using CancellationTokenSource cancel = new();
         AsyncUnaryCall<MoveReply> call = _client.MoveAsync( new MoveRequest { Device = HAND_Y, Position = 270, UseLimit = true }, cancellationToken: cancel.Token );
-        await Task.Delay( 200 );
-        ( await StatusOf( HAND_Y ) ).Moving.ShouldBeTrue();
+        Assert.That( () => _client.GetStatus( new MotorRef { Device = HAND_Y } ).Moving, Is.True.After( 2000, 20 ) );
 
         await cancel.CancelAsync();
 
