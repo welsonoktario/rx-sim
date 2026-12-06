@@ -28,7 +28,8 @@ export function MotorRow({ axis }: MotorRowProps) {
     void move(axis.device, Number(target))
   }
 
-  const stateWord = describeState(state)
+  const stateWord = describeState(state, axis)
+  const canHome = axis.homing !== null && axis.homing !== undefined
 
   return (
     <section
@@ -49,7 +50,7 @@ export function MotorRow({ axis }: MotorRowProps) {
             {stateWord}
           </span>
           <span className={`w-24 text-right font-mono tabular-nums ${connected ? '' : 'opacity-50'}`}>
-            {state ? `${state.position.toFixed(2)} mm` : '-'}
+            {state ? formatPosition(axis, state.position) : '-'}
           </span>
         </button>
         <Button
@@ -88,14 +89,21 @@ export function MotorRow({ axis }: MotorRowProps) {
             <Button type="submit" variant="primary" disabled={!connected}>
               Go
             </Button>
-            <Button disabled={!connected} aria-label={`Home ${axis.device}`} onClick={() => void home(axis.device)}>
-              Home
-            </Button>
+            {canHome && (
+              <Button disabled={!connected} aria-label={`Home ${axis.device}`} onClick={() => void home(axis.device)}>
+                Home
+              </Button>
+            )}
           </form>
         </div>
       )}
     </section>
   )
+}
+
+function formatPosition(axis: Axis, position: number) {
+  if (axis.type === 'rotate') return `${(position * (axis.scale ?? 1)).toFixed(1)} °`
+  return `${position.toFixed(2)} mm`
 }
 
 type TrackProps = { axis: Axis; position: number | undefined }
@@ -118,6 +126,7 @@ const dotClass: Record<string, string> = {
   moving: 'bg-action motion-safe:animate-pulse',
   homing: 'border-2 border-action',
   homed: 'bg-ready',
+  ready: 'bg-ready',
   'not homed': 'border-2 border-muted',
   unknown: 'border-2 border-muted',
 }
@@ -126,9 +135,10 @@ function StateDot({ word }: { word: string }) {
   return <span className={`size-2 rounded-full ${dotClass[word]}`} aria-hidden="true" />
 }
 
-function describeState(state: AxisState | undefined) {
+function describeState(state: AxisState | undefined, axis: Axis) {
   if (!state) return 'unknown'
   if (state.homing) return 'homing'
   if (state.moving) return 'moving'
+  if (axis.homing === null || axis.homing === undefined) return 'ready'
   return state.homed ? 'homed' : 'not homed'
 }

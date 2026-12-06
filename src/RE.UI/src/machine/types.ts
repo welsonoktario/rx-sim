@@ -7,14 +7,15 @@ export type Homing = {
 
 export type Axis = {
   device: string
-  type: 'slide'
+  type: 'slide' | 'rotate'
   direction: Vector3
+  scale?: number
   min: number
   max: number
   velocity: number
   acceleration: number
   jerk: number
-  homing: Homing
+  homing: Homing | null
 }
 
 export type Visual = {

@@ -3,8 +3,8 @@ import { useFrame, type ThreeEvent } from '@react-three/fiber'
 import { MathUtils, type Group } from 'three'
 import { useLiveStore } from '@/live/liveStore'
 import type { Part, Vector3 } from '@/machine/types'
+import { DevicePartShape, PartDeviceOverlay } from './DeviceVisuals'
 import { machineToThree } from './machineFrame'
-import { PartShape } from './shapes/PartShape'
 
 type MachineModelProps = { parts: Part[] }
 
@@ -35,13 +35,31 @@ function PartNode({ part, parts, parentDevice }: PartNodeProps) {
   const axis = part.axis
   const device = axis?.device ?? parentDevice
   const highlight = useLiveStore((state) => device !== null && state.picked === device)
+  const baseRotation = tiltToRadians(part.tilt)
 
-  useFrame(() => {
-    if (!axis || !groupRef.current) return
-    const value = useLiveStore.getState().positions[axis.device] ?? 0
-    const [x, y, z] = part.at
-    const [dx, dy, dz] = axis.direction
-    groupRef.current.position.set(x + dx * value, y + dy * value, z + dz * value)
+  useFrame((_, delta) => {
+    const group = groupRef.current
+    if (!group) return
+
+    if (axis?.type === 'slide') {
+      const value = useLiveStore.getState().positions[axis.device] ?? 0
+      const [x, y, z] = part.at
+      const [dx, dy, dz] = axis.direction
+      group.position.set(x + dx * value, y + dy * value, z + dz * value)
+    } else if (axis?.type === 'rotate') {
+      const value = useLiveStore.getState().positions[axis.device] ?? 0
+      const [rx, ry, rz] = baseRotation
+      const [dx, dy, dz] = axis.direction
+      const angle = MathUtils.degToRad(value * (axis.scale ?? 1))
+      group.rotation.set(rx + dx * angle, ry + dy * angle, rz + dz * angle)
+    }
+
+    if (part.id === 'trough-station.stirrer') {
+      const { stirrerActive, stirrerVelocity } = useLiveStore.getState().devices
+      if (stirrerActive) {
+        group.rotation.z += delta * Math.max(2, stirrerVelocity * 0.05)
+      }
+    }
   })
 
   function handleClick(event: ThreeEvent<MouseEvent>) {
@@ -62,12 +80,13 @@ function PartNode({ part, parts, parentDevice }: PartNodeProps) {
     <group
       ref={groupRef}
       position={part.at}
-      rotation={tiltToRadians(part.tilt)}
+      rotation={baseRotation}
       onClick={handleClick}
       onPointerOver={handlePointerOver}
       onPointerOut={handlePointerOut}
     >
-      <PartShape part={part} highlight={highlight} />
+      <DevicePartShape part={part} highlight={highlight} />
+      <PartDeviceOverlay partId={part.id} />
       {children.map((child) => (
         <PartNode key={child.id} part={child} parts={parts} parentDevice={device} />
       ))}

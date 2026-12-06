@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
-import type { AxisState } from './types'
+import type { AxisState, DeviceState, ProtocolStatus } from './types'
 
-function axis(device: string, position: number): AxisState {
-  return { device, position, moving: false, homing: false, homed: true, lastFrom: null }
+function axis(device: string, position: number, lastFrom: AxisState['lastFrom'] = null): AxisState {
+  return { device, position, moving: false, homing: false, homed: true, lastFrom }
 }
 
 async function loadFreshStore() {
@@ -61,4 +61,79 @@ test('error clears when the next command starts', async () => {
 
   store.getState().commandStarted()
   expect(store.getState().error).toBeNull()
+})
+
+test('applyDevices updates device state from sensible defaults', async () => {
+  const store = await loadFreshStore()
+
+  expect(store.getState().devices).toEqual({
+    led: { color: 'Off', rainbow: false },
+    gripperClosed: false,
+    lidHeld: false,
+    stirrerActive: false,
+    stirrerVelocity: 0,
+    openValves: [],
+    cleanSource: null,
+    pumps: {},
+  })
+
+  const next: DeviceState = {
+    led: { color: 'Lime', rainbow: false },
+    gripperClosed: true,
+    lidHeld: true,
+    stirrerActive: true,
+    stirrerVelocity: 600,
+    openValves: ['Waste'],
+    cleanSource: 'Water',
+    pumps: {
+      Dispenser1: { active: true, target: 100, direction: 'dispense', dose: 25 },
+      Aspirator: { active: false, target: 0 },
+    },
+  }
+
+  store.getState().applyDevices(next)
+
+  expect(store.getState().devices).toEqual(next)
+})
+
+test('applyProtocol updates protocol playback status from idle defaults', async () => {
+  const store = await loadFreshStore()
+
+  expect(store.getState().protocol).toEqual({
+    state: 'idle',
+    name: null,
+    labware: null,
+    elapsedMs: 0,
+    durationMs: 0,
+    speed: 1,
+    stepIndex: 0,
+    totalSteps: 0,
+    currentTask: null,
+    currentSummary: null,
+  })
+
+  const status: ProtocolStatus = {
+    state: 'playing',
+    name: 'Standard Wash',
+    labware: '96-well',
+    elapsedMs: 12500,
+    durationMs: 60000,
+    speed: 2,
+    stepIndex: 4,
+    totalSteps: 20,
+    currentTask: 'Aspirate',
+    currentSummary: 'Aspirating columns 1-12',
+  }
+
+  store.getState().applyProtocol(status)
+
+  expect(store.getState().protocol).toEqual(status)
+})
+
+test('snapshot preserves replay lastFrom source', async () => {
+  const store = await loadFreshStore()
+
+  store.getState().applySnapshot([axis('plate-stage.hand-y', 142.5, 'replay')])
+
+  expect(store.getState().axes[0].lastFrom).toBe('replay')
 })
