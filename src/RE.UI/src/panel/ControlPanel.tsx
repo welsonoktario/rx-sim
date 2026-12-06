@@ -1,6 +1,7 @@
 import { groupBy } from 'es-toolkit'
 import { useLiveStore } from '@/live/liveStore'
 import type { Axis, Part } from '@/machine/types'
+import { DeviceStatusSection } from '@/protocol/DeviceStatusSection'
 import { groupLabel } from './deviceName'
 import { MotorRow } from './MotorRow'
 
@@ -21,6 +22,7 @@ export function ControlPanel({ parts }: ControlPanelProps) {
           {error}
         </div>
       )}
+      <DeviceStatusSection />
       {groups.map(([label, axes]) => (
         <MotorGroup key={label} label={label} axes={axes} />
       ))}
