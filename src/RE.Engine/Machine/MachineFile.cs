@@ -15,6 +15,11 @@ public sealed record Axis(
     double Min,
     double Max,
     double Velocity,
-    Homing Homing,
-    double Acceleration,
-    double Jerk );
+    Homing? Homing = null,
+    double Acceleration = 0,
+    double Jerk = 0,
+    double Scale = 1,
+    double? VelocityMin = null,
+    double? VelocityMax = null,
+    double? AccelerationMin = null,
+    double? AccelerationMax = null );
