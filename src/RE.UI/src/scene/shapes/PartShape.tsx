@@ -10,9 +10,10 @@ type PartShapeProps = {
   highlight?: boolean
   activeGlow?: string | null
   colorOverride?: string | null
+  ghost?: boolean
 }
 
-export function PartShape({ part, highlight, activeGlow, colorOverride }: PartShapeProps) {
+export function PartShape({ part, highlight, activeGlow, colorOverride, ghost }: PartShapeProps) {
   if (part.id === 'plate-stage.plate') {
     return <MicroplateShape highlight={highlight} />
   }
@@ -38,6 +39,7 @@ export function PartShape({ part, highlight, activeGlow, colorOverride }: PartSh
         highlight={highlight}
         activeGlow={activeGlow}
         colorOverride={colorOverride}
+        ghost={ghost}
       />
     )
   }

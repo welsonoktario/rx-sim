@@ -8,6 +8,8 @@ import { Mark } from '@/ui/Mark'
 export function TopBar() {
   const connected = useLiveStore((state) => state.connected)
   const led = useLiveStore((state) => state.devices.led)
+  const showEnclosure = useLiveStore((state) => state.showEnclosure)
+  const toggleEnclosure = useLiveStore((state) => state.toggleEnclosure)
   const showLed = isLedActive(led.color, led.rainbow)
 
   return (
@@ -29,6 +31,9 @@ export function TopBar() {
         )}
       </div>
       <div className="flex items-center gap-2">
+        <Button aria-pressed={!showEnclosure} onClick={toggleEnclosure}>
+          {showEnclosure ? 'Hide enclosure' : 'Show enclosure'}
+        </Button>
         <Button disabled={!connected} onClick={() => void homeAll()}>
           Home all
         </Button>

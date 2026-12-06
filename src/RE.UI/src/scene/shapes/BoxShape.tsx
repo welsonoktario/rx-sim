@@ -8,6 +8,7 @@ type BoxShapeProps = {
   highlight?: boolean
   activeGlow?: string | null
   colorOverride?: string | null
+  ghost?: boolean
 }
 
 export function BoxShape({
@@ -16,8 +17,11 @@ export function BoxShape({
   highlight = false,
   activeGlow = null,
   colorOverride = null,
+  ghost = false,
 }: BoxShapeProps) {
   const isFrame = part.parent === null
+  const translucent = isFrame || ghost
+  const opacity = isFrame ? 0.1 : ghost ? 0.18 : 1
   const emissive = highlight ? highlightColor : (activeGlow ?? highlightColor)
   const emissiveIntensity = highlight ? 0.5 : activeGlow ? 0.45 : 0
 
@@ -28,9 +32,9 @@ export function BoxShape({
         emissive={emissive}
         emissiveIntensity={emissiveIntensity}
         color={colorOverride ?? part.visual?.color ?? defaultColor}
-        transparent={isFrame}
-        opacity={isFrame ? 0.1 : 1}
-        depthWrite={!isFrame}
+        transparent={translucent}
+        opacity={opacity}
+        depthWrite={!translucent}
       />
     </mesh>
   )

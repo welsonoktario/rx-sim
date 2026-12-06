@@ -36,9 +36,11 @@ type LiveState = {
   protocol: ProtocolStatus
   plateId: PlatePresetId
   lastProtocolLabware: string | null
+  showEnclosure: boolean
   picked: string | null
   pick: (device: string | null) => void
   setPlateId: (plateId: PlatePresetId) => void
+  toggleEnclosure: () => void
   applySnapshot: (axes: AxisState[]) => void
   applyDevices: (devices: DeviceState) => void
   applyProtocol: (protocol: ProtocolStatus) => void
@@ -73,9 +75,11 @@ export const useLiveStore = create<LiveState>()((set) => {
     protocol: defaultProtocol,
     plateId: '1-well',
     lastProtocolLabware: null,
+    showEnclosure: true,
     picked: null,
     pick: (picked) => set({ picked }),
     setPlateId: (plateId) => set({ plateId }),
+    toggleEnclosure: () => set((state) => ({ showEnclosure: !state.showEnclosure })),
     applySnapshot(axes) {
       const moved = Object.fromEntries(axes.map((axis) => [axis.device, axis.position]))
       set((state) => ({ positions: { ...state.positions, ...moved } }))

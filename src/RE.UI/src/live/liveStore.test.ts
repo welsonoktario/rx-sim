@@ -137,3 +137,15 @@ test('snapshot preserves replay lastFrom source', async () => {
 
   expect(store.getState().axes[0].lastFrom).toBe('replay')
 })
+
+test('toggleEnclosure flips enclosure visibility from default true', async () => {
+  const store = await loadFreshStore()
+
+  expect(store.getState().showEnclosure).toBe(true)
+
+  store.getState().toggleEnclosure()
+  expect(store.getState().showEnclosure).toBe(false)
+
+  store.getState().toggleEnclosure()
+  expect(store.getState().showEnclosure).toBe(true)
+})

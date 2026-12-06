@@ -13,6 +13,8 @@ export function DeviceStatusSection() {
   const devices = useLiveStore((state) => state.devices)
   const plateId = useLiveStore((state) => state.plateId)
   const setPlateId = useLiveStore((state) => state.setPlateId)
+  const showEnclosure = useLiveStore((state) => state.showEnclosure)
+  const toggleEnclosure = useLiveStore((state) => state.toggleEnclosure)
   const activePumps = Object.entries(devices.pumps).filter(([, pump]) => pump.active)
   const ledLabel = devices.led.rainbow ? 'Rainbow' : devices.led.color || 'Off'
   const ledOn = isLedActive(devices.led.color, devices.led.rainbow)
@@ -69,6 +71,18 @@ export function DeviceStatusSection() {
               </option>
             ))}
           </select>
+        </div>
+
+        <div className="col-span-2 flex items-center justify-between gap-2 rounded-lg border border-line bg-surface/50 px-2.5 py-1.5">
+          <span className="text-[11px] text-muted">Enclosure</span>
+          <button
+            type="button"
+            aria-pressed={showEnclosure}
+            onClick={toggleEnclosure}
+            className="h-6 cursor-pointer rounded border border-line bg-ground px-2 text-xs font-medium text-ink hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action"
+          >
+            {showEnclosure ? 'Visible' : 'Hidden'}
+          </button>
         </div>
 
         <div className="col-span-2 flex items-center justify-between rounded-lg border border-line bg-surface/50 px-2.5 py-1.5">

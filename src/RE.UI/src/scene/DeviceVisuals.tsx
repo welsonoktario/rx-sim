@@ -39,11 +39,30 @@ function usePartColorOverride(partId: string): string | null {
   return useLiveStore((state) => (isClaw && state.devices.gripperClosed ? '#9a2f26' : null))
 }
 
+const enclosurePartIds = new Set([
+  'frame',
+  'base.back',
+  'base.front-lip',
+  'base.left-end',
+  'base.right-end',
+  'base.channel-floor',
+  'tower.back',
+  'tower.front',
+  'dispenser-module.slant',
+  'delidder.pillar',
+  'liquid-handler.gantry',
+])
+
+const shroudPartIds = new Set(['liquid-handler.head', 'delidder.head'])
+
 type DevicePartShapeProps = { part: Part; highlight?: boolean }
 
 export function DevicePartShape({ part, highlight }: DevicePartShapeProps) {
   const activeGlow = usePartActiveGlow(part.id)
   const colorOverride = usePartColorOverride(part.id)
+  const showEnclosure = useLiveStore((state) => state.showEnclosure)
+
+  if (!showEnclosure && enclosurePartIds.has(part.id)) return null
 
   return (
     <PartShape
@@ -51,6 +70,7 @@ export function DevicePartShape({ part, highlight }: DevicePartShapeProps) {
       highlight={highlight}
       activeGlow={activeGlow}
       colorOverride={colorOverride}
+      ghost={!showEnclosure && shroudPartIds.has(part.id)}
     />
   )
 }
